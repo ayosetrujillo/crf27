@@ -219,7 +219,7 @@ TEX.looks = [
   ['nina-07', 'Niña', 'infantil'], ['nina-02', 'Niña', 'infantil'], ['nina-08', 'Niña', 'infantil'],
   ['bebe-19', 'Bebé', 'bebe'], ['bebe-16', 'Bebé', 'bebe'], ['bebe-17', 'Bebé', 'bebe'], ['bebe-02', 'Bebé', 'bebe'], ['bebe-15', 'Bebé', 'bebe'],
   ['bebe-03', 'Bebé', 'bebe'], ['bebe-18', 'Bebé', 'bebe'], ['bebe-20', 'Bebé', 'bebe'], ['bebe-04', 'Bebé', 'bebe']
-].map(([id, group, cat, products, season]) => ({ id, group, cat, products, season: season || 'Otoño-Invierno 26', imgs: ['look-' + id + '-1', 'look-' + id + '-2'], num: id.split('-')[1] }));
+].map(([id, group, cat, products, season]) => ({ id, group, cat, products, season: season || 'Otoño-Invierno 26', tag: season === REB ? '2027' : '', imgs: ['look-' + id + '-1', 'look-' + id + '-2'], num: id.split('-')[1] }));
 
 /* Guía del concepto (Campañas): capa explicativa que se activa y desactiva
    con un interruptor. Cada paso: título, texto e imagen. */

@@ -123,7 +123,7 @@
       <div class="card__info"><span class="card__name">${esc(p.name)}</span>${priceHTML(p)}</div>
     </article>`;
   const lookTile = (l, sizes = '(max-width: 900px) 50vw, 25vw') =>
-    `<button class="look" data-look="${l.id}" aria-label="Look ${l.num}, ${l.group}">${pair(l.imgs[0], l.imgs[1], { sizes })}<span class="tile-label"><span class="label">Look ${l.num}</span><small>${l.group}</small></span></button>`;
+    `<button class="look" data-look="${l.id}" aria-label="Look ${l.num}, ${l.group}">${l.tag ? `<span class="card__tags"><span class="card__tag">${l.tag}</span></span>` : ''}${pair(l.imgs[0], l.imgs[1], { sizes })}<span class="tile-label"><span class="label">Look ${l.num}</span><small>${l.group}</small></span></button>`;
   const editTile = (slug, href, caption = '') => `<a class="edit" href="${href || '#'}">${img(slug, { sizes: '(max-width: 900px) 100vw, 50vw' })}${caption}</a>`;
   /* Pie de las fotos que llevan a Looks desde una categoría */
   const looksHref = c => 'looks.html' + (c.looks && c.looks.group ? '?g=' + encodeURIComponent(c.looks.group) : '');
