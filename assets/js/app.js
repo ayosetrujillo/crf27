@@ -106,13 +106,12 @@
 
   /* ---------- Tarjeta de producto ---------- */
   const priceHTML = p => `<span class="price${p.oldPrice ? ' sale' : ''}"><span>${eur(p.price)}</span>${p.oldPrice ? `<s>${eur(p.oldPrice)}</s>` : ''}</span>`;
-  /* Etiquetas de la tarjeta: Nuevo o descuento, y Top ventas */
+  /* Etiqueta de la tarjeta, una sola: Top ventas manda sobre Nuevo y descuento */
   const tags = p => {
-    const t = [];
-    if (p.isNew) t.push('<span class="card__tag">Nuevo</span>');
-    else if (p.oldPrice) t.push(`<span class="card__tag card__tag--sale">-${Math.round(100 - p.price / p.oldPrice * 100)}%</span>`);
-    if (p.top) t.push('<span class="card__tag card__tag--top">Top ventas</span>');
-    return t.length ? `<span class="card__tags">${t.join('')}</span>` : '';
+    const t = p.top ? '<span class="card__tag card__tag--top">Top ventas</span>'
+      : p.isNew ? '<span class="card__tag">Nuevo</span>'
+      : p.oldPrice ? `<span class="card__tag card__tag--sale">-${Math.round(100 - p.price / p.oldPrice * 100)}%</span>` : '';
+    return t ? `<span class="card__tags">${t}</span>` : '';
   };
   const card = (p, sizes = '(max-width: 900px) 50vw, 25vw') => `
     <article class="card" data-product="${p.id}" tabindex="0" aria-label="${esc(p.name)}, ${eur(p.price)}">
@@ -256,7 +255,7 @@
         <div class="pdp__gallery${p.imgs.length < 3 ? ' single' : ''}">${p.imgs.map((s, i) => `<figure>${img(s, { sizes: i === 0 ? '(max-width: 900px) 86vw, 780px' : '(max-width: 900px) 86vw, 390px', eager: i < 2, alt: i === 0 ? p.name : '' })}</figure>`).join('')}</div>
         <div class="pdp__info">
           <div>
-            <span class="label muted" style="font-size:11px">TEX${p.isNew ? ' · Nuevo' : ''}${p.top ? ' · <span class="top">Top ventas</span>' : ''}</span>
+            <span class="label muted" style="font-size:11px">TEX${p.top ? ' · <span class="top">Top ventas</span>' : p.isNew ? ' · Nuevo' : ''}</span>
             <h2 class="pdp__name" style="margin:8px 0 12px">${esc(p.name)}</h2>
             <div class="pdp__price">${priceHTML(p)}</div><p class="pdp__tax">IVA incluido</p>
           </div>
