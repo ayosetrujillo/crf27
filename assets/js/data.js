@@ -15,7 +15,7 @@ TEX.wide = { 'nav-banner-v2': [1280, 2560], 'fiesta-banner': [1280, 2560], 'bril
 /* looks: acceso a Looks desde las fotos grandes de cada categoría
    (group: filtro que se abre en Looks; vacío = todos) */
 TEX.categories = {
-  mujer:    { name: 'Mujer',    looks: { group: 'Mujer', line: 'Outfits completos para inspirarte' },    hero: ['look-mujer-24-1', 'look-mujer-21-1'], editorial: ['look-mujer-21-2', 'look-mujer-22-1', 'look-mujer-23-2'] },
+  mujer:    { name: 'Mujer',    looks: { group: 'Mujer', line: 'Outfits completos para inspirarte' },    hero: ['look-mujer-24-1', 'look-mujer-21-1'], editorial: ['look-mujer-21-2', 'look-mujer-26-1', 'look-mujer-23-2'] },
   hombre:   { name: 'Hombre',   looks: { group: 'Hombre', line: 'Combinaciones listas para llevar' },   hero: ['look-hombre-01-1', 'look-hombre-02-2'], editorial: ['look-familia-30-2', 'p-3617703159910-3', 'p-3617703123270-2'] },
   infantil: { name: 'Infantil', looks: { group: '', line: 'Ideas para el cole y el fin de semana' }, hero: ['look-nino-05-2', 'look-nina-13-2'], editorial: ['look-nino-05-2', 'look-nina-01-2', 'look-nina-07-2'] },
   bebe:     { name: 'Bebé',     looks: { group: 'Bebé', line: 'Conjuntos para los más pequeños' },     hero: ['look-bebe-19-1', 'look-bebe-16-1'], editorial: ['look-bebe-04-1', 'look-bebe-18-1', 'look-bebe-03-1'] }
