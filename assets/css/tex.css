@@ -98,8 +98,8 @@ body.over .split--hero::before { content: ''; position: absolute; z-index: 1; in
 .card { display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
 .card__ph { position: relative; aspect-ratio: 7 / 10; background: var(--photo); overflow: hidden; }
 .card__ph img { position: absolute; inset: 0; transition: opacity .35s; }
-.card__ph img + img { opacity: 0; }
-@media (hover: hover) { .card:hover .card__ph img + img { opacity: 1; } }
+.card__ph img ~ img { opacity: 0; }
+@media (hover: hover) { .card:hover .card__ph img ~ img { opacity: 1; } }
 .card__tag { position: absolute; top: 10px; left: 10px; z-index: 1; background: var(--bg); padding: 3px 7px; font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 .card__add { position: absolute; right: 8px; bottom: 8px; z-index: 1; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s; }
 .card__add svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 1.6; fill: none; }
@@ -139,8 +139,8 @@ body.over .split--hero::before { content: ''; position: absolute; z-index: 1; in
 .looks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .look { position: relative; aspect-ratio: 7 / 10; background: var(--photo); overflow: hidden; cursor: pointer; display: block; width: 100%; }
 .look img { position: absolute; inset: 0; transition: opacity .4s; }
-.look img + img { opacity: 0; }
-@media (hover: hover) { .look:hover img + img { opacity: 1; } }
+.look img ~ img { opacity: 0; }
+@media (hover: hover) { .look:hover img ~ img { opacity: 1; } }
 .look .tile-label { opacity: 0; transition: opacity .3s; }
 .look:hover .tile-label, .look:focus-visible .tile-label { opacity: 1; }
 
@@ -159,7 +159,7 @@ body.over .split--hero::before { content: ''; position: absolute; z-index: 1; in
 
 .pdp { display: grid; grid-template-columns: minmax(0, 1fr) 400px; align-items: start; }
 .pdp__gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.pdp__gallery figure { margin: 0; aspect-ratio: 7 / 10; background: var(--photo); }
+.pdp__gallery figure { position: relative; margin: 0; aspect-ratio: 7 / 10; background: var(--photo); }
 .pdp__gallery figure:first-child { grid-column: span 2; aspect-ratio: auto; height: min(1100px, 150vh); }
 .pdp__gallery.single figure:first-child { height: auto; aspect-ratio: 7 / 10; }
 .pdp__info { position: sticky; top: 0; padding: 32px var(--pad) 40px; display: flex; flex-direction: column; gap: 22px; }
@@ -283,3 +283,29 @@ body.over .split--hero::before { content: ''; position: absolute; z-index: 1; in
   *, *::before, *::after { transition: none !important; }
 }
 .panel:focus { outline: none; }
+
+/* ---------- Etiqueta IA ---------- */
+.ai-tag { position: absolute; top: 10px; right: 10px; z-index: 2; background: #fff; color: var(--ink); padding: 4px 6px; font-size: 10px; font-weight: 500; line-height: 1; letter-spacing: .08em; pointer-events: none; transition: opacity .35s; }
+.ai-tag--alt { opacity: 0; }
+@media (hover: hover) {
+  .card:hover .ai-tag--main, .look:hover .ai-tag--main { opacity: 0; }
+  .card:hover .ai-tag--alt, .look:hover .ai-tag--alt { opacity: 1; }
+}
+body.over .split--hero .ai-tag { top: calc(var(--bar) + var(--head) + 16px); right: 16px; }
+.line__ph .ai-tag, .toast .ai-tag { display: none; }
+
+/* ---------- Campaña con banner panorámico ---------- */
+.split--wide { grid-template-columns: 1fr; }
+.split--wide:not(.split--hero) > .ph { aspect-ratio: 2 / 1; }
+.split--wide picture { display: contents; }
+.split--hero.split--wide img { object-position: center 30%; }
+.rail--3 { grid-auto-columns: calc((100% - 8px) / 3); }
+@media (max-width: 900px) {
+  .rail--3 { grid-auto-columns: calc((100% - 4px) / 1.6); }
+}
+@media (max-width: 640px) {
+  .split--wide:not(.split--hero) > .ph { aspect-ratio: 4 / 3; }
+  /* La foto vertical lleva el aviso de IA impreso abajo: se encuadra fuera
+     para que no choque con el título (la etiqueta «IA» ya lo indica) */
+  .split--hero.split--wide img { transform: scale(1.07); transform-origin: 50% 0; }
+}

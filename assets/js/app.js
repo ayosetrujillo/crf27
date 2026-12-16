@@ -8,10 +8,19 @@
   const params = new URLSearchParams(location.search);
   const FREE_SHIP = 40;
 
-  /* Imágenes: -m (640 px) y -l (1225 px) */
+  /* Imágenes: -m (640 px) y -l (1225 px); las panorámicas, según TEX.wide */
   const src = (slug, size = 'm') => `assets/img/${slug}-${size}.jpg`;
-  const img = (slug, { sizes = '50vw', eager = false, alt = '' } = {}) =>
-    `<img src="${src(slug)}" srcset="${src(slug)} 640w, ${src(slug, 'l')} 1225w" sizes="${sizes}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  const srcset = slug => { const [m, l] = (TEX.wide || {})[slug] || [640, 1225]; return `${src(slug)} ${m}w, ${src(slug, 'l')} ${l}w`; };
+  /* Etiqueta «IA» en las fotos con elementos generados por IA.
+     tag: 'main' | 'alt' para las parejas que cambian al pasar el ratón */
+  const isAI = slug => (TEX.ai || []).includes(slug);
+  const aiTag = (slug, tag) => isAI(slug) ? `<span class="ai-tag${tag ? ' ai-tag--' + tag : ''}">IA</span>` : '';
+  const img = (slug, { sizes = '50vw', eager = false, alt = '', tag = '' } = {}) =>
+    `${aiTag(slug, tag)}<img src="${src(slug)}" srcset="${srcset(slug)}" sizes="${sizes}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  /* Dos fotos que se alternan al pasar el ratón (tarjetas y looks) */
+  const pair = (a, b, opts = {}) => b
+    ? img(a, { ...opts, tag: 'main' }) + img(b, { ...opts, alt: '', tag: 'alt' })
+    : img(a, opts);
 
   const I = {
     search: '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>',
@@ -101,18 +110,19 @@
     <article class="card" data-product="${p.id}" tabindex="0" aria-label="${esc(p.name)}, ${eur(p.price)}">
       <div class="card__ph">
         ${p.isNew ? '<span class="card__tag">Nuevo</span>' : p.oldPrice ? `<span class="card__tag" style="color:var(--sale)">-${Math.round(100 - p.price / p.oldPrice * 100)}%</span>` : ''}
-        ${img(p.imgs[0], { sizes, alt: p.name })}${p.imgs[1] ? img(p.imgs[1], { sizes }) : ''}
+        ${pair(p.imgs[0], p.imgs[1], { sizes, alt: p.name })}
         <button class="card__add" aria-label="Ver tallas de ${esc(p.name)}" data-product="${p.id}">${I.plus}</button>
       </div>
       <div class="card__info"><span class="card__name">${esc(p.name)}</span>${priceHTML(p)}</div>
     </article>`;
+  const lookTile = (l, sizes = '(max-width: 900px) 50vw, 25vw') =>
+    `<button class="look" data-look="${l.id}" aria-label="Look ${l.num}, ${l.group}">${pair(l.imgs[0], l.imgs[1], { sizes })}<span class="tile-label"><span class="label">Look ${l.num}</span><small>${l.group}</small></span></button>`;
   const editTile = (slug, href) => `<a class="edit" href="${href || '#'}">${img(slug, { sizes: '(max-width: 900px) 100vw, 50vw' })}</a>`;
 
   /* Rellenos declarativos en HTML: data-products="id,id" y data-looks="id,id" */
   $$('[data-products]').forEach(el => { el.innerHTML = el.dataset.products.split(',').map(id => byId(id.trim())).filter(Boolean).map(p => card(p)).join(''); });
   $$('[data-looks]').forEach(el => {
-    el.innerHTML = el.dataset.looks.split(',').map(id => TEX.looks.find(l => l.id === id.trim())).filter(Boolean).map(l =>
-      `<button class="look" data-look="${l.id}" aria-label="Look ${l.num}, ${l.group}">${img(l.imgs[0], { sizes: '(max-width: 900px) 50vw, 25vw' })}${img(l.imgs[1], { sizes: '(max-width: 900px) 50vw, 25vw' })}<span class="tile-label"><span class="label">Look ${l.num}</span><small>${l.group}</small></span></button>`).join('');
+    el.innerHTML = el.dataset.looks.split(',').map(id => TEX.looks.find(l => l.id === id.trim())).filter(Boolean).map(l => lookTile(l)).join('');
   });
 
   /* ---------- Páginas generadas ---------- */
@@ -168,8 +178,7 @@
     const groups = ['Todos', ...new Set(TEX.looks.map(l => l.group))];
     const grid = $('#looks');
     const draw = g => {
-      grid.innerHTML = TEX.looks.filter(l => g === 'Todos' || l.group === g).map(l =>
-        `<button class="look" data-look="${l.id}" aria-label="Look ${l.num}, ${l.group}">${img(l.imgs[0], { sizes: '(max-width: 900px) 50vw, 25vw' })}${img(l.imgs[1], { sizes: '(max-width: 900px) 50vw, 25vw' })}<span class="tile-label"><span class="label">Look ${l.num}</span><small>${l.group}</small></span></button>`).join('');
+      grid.innerHTML = TEX.looks.filter(l => g === 'Todos' || l.group === g).map(l => lookTile(l)).join('');
     };
     $('#look-filter').innerHTML = groups.map((g, i) => `<button class="chip" aria-pressed="${i === 0}" data-g="${g}">${g}</button>`).join('');
     $$('#look-filter .chip').forEach(b => b.onclick = () => { $$('#look-filter .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.g); });
@@ -179,8 +188,8 @@
   if (page === 'campaigns') {
     main.innerHTML = `<div class="plp-head"><div class="crumbs"><a href="index.html">TEX</a><span>/</span><span>Campañas</span></div><h1>Campañas</h1></div>` +
       TEX.campaigns.map((c, i) => `
-      <section class="split keep" style="margin-bottom:4px">
-        ${c.hero.map(s => `<a class="ph" href="campana.html?c=${c.id}">${img(s, { sizes: '50vw', eager: i === 0 })}</a>`).join('')}
+      <section class="split keep${c.banner ? ' split--wide' : ''}" style="margin-bottom:4px">
+        ${(c.banner ? [c.banner] : c.hero).map(s => `<a class="ph" href="campana.html?c=${c.id}">${img(s, { sizes: c.banner ? '100vw' : '50vw', eager: i === 0 })}</a>`).join('')}
         <div class="overlay"><span class="label" style="opacity:.9">${c.kicker}</span><h2 class="display">${c.name}</h2><a class="link" href="campana.html?c=${c.id}">Descubrir</a></div>
       </section>`).join('');
   }
@@ -196,13 +205,20 @@
       mosaic += card(p);
     });
     g.forEach(s => mosaic += `<div class="edit">${img(s, { sizes: '(max-width: 900px) 100vw, 50vw' })}</div>`);
+    const looks = (c.looks || []).map(id => TEX.looks.find(l => l.id === id)).filter(Boolean);
+    /* Con banner: una foto panorámica; en móvil, una vertical (bannerMobile) */
+    const hero = c.banner
+      ? `<div class="ph"><picture>${c.bannerMobile ? `<source media="(max-width: 640px)" srcset="${srcset(c.bannerMobile)}" sizes="100vw">` : ''}${img(c.banner, { sizes: '100vw', eager: true, alt: c.name })}</picture></div>`
+      : c.hero.map((s, i) => `<div class="ph">${img(s, { sizes: '(max-width: 640px) 100vw, 50vw', eager: i === 0 })}</div>`).join('');
     main.innerHTML = `
-      <section class="split split--hero">
-        ${c.hero.map((s, i) => `<div class="ph">${img(s, { sizes: '(max-width: 640px) 100vw, 50vw', eager: i === 0 })}</div>`).join('')}
+      <section class="split split--hero${c.banner ? ' split--wide keep' : ''}">
+        ${hero}
         <div class="overlay"><span class="label" style="opacity:.9">${c.kicker}</span><h1 class="display">${c.name}</h1></div>
       </section>
       <section class="block block--tight"><div class="statement"><p>${c.line}</p><span class="muted" style="font-size:13px">${prods.length} artículos</span></div></section>
       <div class="mosaic">${mosaic}</div>
+      ${looks.length ? `<section style="padding-top:clamp(56px, 8vw, 120px)"><div class="row-head"><h2 class="label">Looks de ${c.name.replace(/^Tienda de /, '')}</h2><a class="link" href="looks.html">Ver todos</a></div>
+      <div class="rail rail--3">${looks.map(l => lookTile(l, '(max-width: 900px) 62vw, 33vw')).join('')}</div></section>` : ''}
       <section style="padding-top:clamp(56px, 8vw, 120px)"><div class="row-head"><h2 class="label">Más campañas</h2><a class="link" href="campanas.html">Ver todas</a></div>
       <div class="split keep" style="grid-template-columns:repeat(${others.length},1fr)">
         ${others.map(o => `<a class="ph" href="campana.html?c=${o.id}">${img(o.hero[0], { sizes: '33vw' })}<span class="tile-label"><span class="label">${o.name}</span><small>${o.kicker}</small></span></a>`).join('')}
@@ -270,15 +286,16 @@
 
   const renderLook = l => {
     $('#panel-title').textContent = `Look ${l.num} · ${l.group}`;
-    const prods = TEX.products.filter(p => p.cat === l.cat).slice(0, 4);
+    const camp = TEX.campaigns.find(c => (c.looks || []).includes(l.id));
+    const prods = l.products ? l.products.map(byId).filter(Boolean) : TEX.products.filter(p => p.cat === l.cat).slice(0, 4);
     $('.panel__body', panel).innerHTML = `
       <div class="pdp">
         <div class="pdp__gallery">${l.imgs.map((s, i) => `<figure style="grid-column:auto;height:auto;aspect-ratio:7/10">${img(s, { sizes: '(max-width: 900px) 86vw, 390px', eager: true })}</figure>`).join('')}</div>
         <div class="pdp__info">
-          <div><span class="label muted" style="font-size:11px">Otoño-Invierno 26</span><h2 class="pdp__name" style="margin-top:8px">Look ${l.num}</h2></div>
+          <div><span class="label muted" style="font-size:11px">${l.season}</span><h2 class="pdp__name" style="margin-top:8px">Look ${l.num}</h2></div>
           <span class="label mini-title">Prendas de la colección</span>
           <div class="mini">${prods.map(x => card(x, '180px')).join('')}</div>
-          <a class="btn btn--ghost" href="categoria.html?c=${l.cat}">Ver ${TEX.categories[l.cat].name}</a>
+          ${camp ? `<a class="btn btn--ghost" href="campana.html?c=${camp.id}">Ver ${camp.name}</a>` : `<a class="btn btn--ghost" href="categoria.html?c=${l.cat}">Ver ${TEX.categories[l.cat].name}</a>`}
         </div>
       </div>`;
     $('.panel__body', panel).scrollTop = 0;

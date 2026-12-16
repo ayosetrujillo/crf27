@@ -6,6 +6,12 @@ window.TEX = {};
 
 TEX.logo = 'M715.19 728.42C713.90 730.65 710.96 732.12 709.13 732.12L660.90 732.14C658.83 732.14 655.93 730.70 655.05 729.33C654.17 727.96 653.54 723.91 654.45 722.35L711.69 624.78L727.73 596.37L698.58 535.40L676.56 489.43C670.50 476.79 662.26 466.36 653.98 454.94C653.13 453.77 653.00 450.46 653.71 449.27C654.43 448.08 657.16 446.94 658.91 447.01L716.80 449.11C726.42 465.22 734.38 481.06 742.03 497.98L760.99 539.90C774.68 518.03 787.80 497.83 802.71 477.77L832.56 441.94L891.89 448.03C893.38 449.01 894.99 450.45 895.37 451.65C895.75 452.84 894.83 455.96 893.94 456.91L879.40 472.44C864.61 488.23 851.20 503.94 838.67 521.75C821.47 546.20 806.07 571.03 790.91 596.75C814.56 634.40 843.72 666.88 887.15 678.79C892.05 679.32 895.66 682.92 895.46 687.99L894.10 724.01C893.90 729.49 889.45 732.97 883.90 732.29C831.59 726.02 791.73 691.37 760.82 649.37ZM578.26 532.36C583.17 524.19 570.29 507.98 559.94 505.97L542.28 502.54C529.86 501.17 518.58 505.09 509.33 513.44C491.91 530.44 483.98 555.76 480.84 579.81C514.38 577.25 561.32 560.55 578.26 532.36M621.23 654.41L642.17 688.88C643.78 691.53 643.35 696.96 640.73 698.53L618.07 712.18C591.00 727.13 560.47 734.65 529.50 733.50C516.48 733.02 504.13 730.87 492.34 725.58C448.02 705.70 425.19 656.86 424.06 608.94C423.42 581.70 427.62 555.09 436.48 529.51C453.00 481.79 491.09 443.48 544.10 447.60C580.88 450.46 610.02 463.54 626.98 497.19C635.59 514.28 637.32 532.80 629.79 551.03C622.63 568.37 610.56 582.82 595.08 594.27C562.82 618.13 524.19 631.55 483.44 634.80C490.23 657.76 506.54 678.51 531.13 678.77C552.34 679.20 573.60 674.77 591.83 663.84L610.66 652.54C613.61 650.77 618.83 650.46 621.23 654.41ZM332.99 732.08C327.82 732.07 324.52 727.79 323.97 722.85C320.61 692.38 318.85 662.85 318.14 631.88C316.58 563.65 318.75 496.53 322.96 427.54C293.47 429.45 264.56 430.12 235.04 430.04C229.89 430.03 225.77 427.49 225.61 422.01L225.63 382.95C225.63 378.33 229.33 375.04 234.11 375.11C314.55 376.27 400.78 367.13 479.87 351.80C483.83 351.03 487.63 354.31 488.29 357.76L495.69 396.27C496.31 400.46 494.06 404.69 489.48 405.61C452.73 412.97 416.03 418.37 378.19 422.51C373.91 490.13 371.61 557.09 372.82 624.89C373.41 657.86 375.26 689.45 378.96 721.92C379.66 728.00 374.60 732.16 369.08 732.15Z';
 
+/* Fotos con elementos generados por IA: llevan la etiqueta «IA» */
+TEX.ai = ['look-navidad-36-1', 'look-navidad-40-1', 'look-navidad-55-1', 'nav-banner'];
+
+/* Imágenes panorámicas: anchos de -m y -l */
+TEX.wide = { 'nav-banner': [1280, 2560] };
+
 TEX.categories = {
   mujer:    { name: 'Mujer',    hero: ['look-mujer-24-1', 'look-mujer-21-1'], editorial: ['look-mujer-21-2', 'look-mujer-22-1', 'look-mujer-23-2'] },
   hombre:   { name: 'Hombre',   hero: ['look-familia-30-2', 'p-3617703159910-4'], editorial: ['look-familia-30-2', 'p-3617703159910-3'] },
@@ -18,6 +24,23 @@ const BABY = ['1-3M', '3-6M', '6-9M', '9-12M', '12-18M', '18-24M'];
 const ADULT = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
 TEX.products = [
+  { id: 'jersey-navidad-jacquard', cat: 'hombre', type: 'Punto', ref: 'N26-3601', name: 'Jersey jacquard navideño', color: 'Marino', swatch: '#1f2a44', price: 19.99, sizes: ADULT, isNew: true,
+    imgs: ['look-navidad-36-2', 'look-navidad-36-1'],
+    desc: 'Jersey de punto jacquard con abetos, renos y copos de nieve. A juego en tallas de mujer, infantil y bebé.',
+    comp: '50% algodón, 50% acrílico. Lavar a máquina a 30 °C.' },
+  { id: 'jersey-galleta', cat: 'hombre', type: 'Punto', ref: 'N26-4001', name: 'Jersey Galleta de jengibre', color: 'Marino', swatch: '#1f2a44', price: 19.99, sizes: ADULT, isNew: true,
+    imgs: ['look-navidad-40-1'],
+    desc: 'Jersey de punto con galleta de jengibre en intarsia y gorro de Papá Noel. Para toda la familia.',
+    comp: '60% algodón, 40% acrílico. Lavar a máquina a 30 °C.' },
+  { id: 'jersey-galleta-infantil', cat: 'infantil', type: 'Punto', ref: 'N26-4002', name: 'Jersey Galleta de jengibre infantil', color: 'Marino', swatch: '#1f2a44', price: 14.99, sizes: KIDS, isNew: true,
+    imgs: ['look-navidad-40-2'],
+    desc: 'La versión infantil del jersey Galleta de jengibre, en punto suave.',
+    comp: '60% algodón, 40% acrílico. Lavar a máquina a 30 °C.' },
+  { id: 'pijama-hello-duende', cat: 'hombre', type: 'Pijamas', ref: 'N26-5501', name: 'Pijama Hello Duende', color: 'Marino y rojo', swatch: '#1f2a44', price: 17.99, sizes: ADULT, isNew: true,
+    imgs: ['look-navidad-55-2', 'look-navidad-55-1'],
+    desc: 'Pijama de camiseta de manga larga con duende estampado y pantalón de rayas. A juego para toda la familia.',
+    comp: '100% algodón. Lavar a máquina a 30 °C.' },
+
   { id: 'abrigo-acolchado', cat: 'mujer', type: 'Abrigos', ref: '3617703112182', name: 'Abrigo acolchado largo con capucha', color: 'Kaki', swatch: '#4b5139', price: 34.99, oldPrice: 49.99, sizes: ADULT, soldOut: ['XS'], isNew: false,
     imgs: ['p-3617703112182-1', 'p-3617703112182-2', 'p-3617703112182-3', 'p-3617703112182-4', 'p-3617703112182-5'],
     desc: 'Abrigo largo acolchado con pespunte en rombo, capucha fija y cierre de cremallera. Bolsillos laterales.',
@@ -88,6 +111,12 @@ TEX.products = [
 ];
 
 TEX.campaigns = [
+  { id: 'navidad', name: 'Tienda de Navidad', kicker: 'Navidad 26 · Toda la familia', line: 'Jerséis, pijamas y todo lo que hace falta para celebrarla juntos.',
+    banner: 'nav-banner', bannerMobile: 'look-navidad-40-1',
+    hero: ['look-navidad-40-1', 'look-navidad-55-1'],
+    gallery: ['nav-duende', 'nav-mickey'],
+    products: ['jersey-navidad-jacquard', 'jersey-galleta', 'jersey-galleta-infantil', 'pijama-hello-duende'],
+    looks: ['navidad-36', 'navidad-40', 'navidad-55'] },
   { id: 'abrigo', name: 'Abrigo', kicker: 'Mujer · Otoño-Invierno 26', line: 'Capas que se quedan todo el invierno.',
     hero: ['look-mujer-20-1', 'look-mujer-21-1'],
     gallery: ['look-mujer-21-2', 'look-mujer-23-2', 'look-mujer-24-1', 'look-mujer-20-2'],
@@ -106,8 +135,10 @@ TEX.campaigns = [
     products: ['set-vestido-flores', 'chaqueta-acolchada-bebe', 'set-tricot', 'chaqueta-pelo-vichy', 'set-peto-cuadros', 'set-peto-jersey'] }
 ];
 
-/* Looks: [id, grupo, categoría para "completa el look"] */
+/* Looks: [id, grupo, categoría, prendas (opcional), temporada (opcional)] */
+const NAV = ['jersey-navidad-jacquard', 'jersey-galleta', 'jersey-galleta-infantil', 'pijama-hello-duende'];
 TEX.looks = [
+  ['navidad-36', 'Navidad', 'hombre', NAV, 'Navidad 26'], ['navidad-40', 'Navidad', 'hombre', NAV, 'Navidad 26'], ['navidad-55', 'Navidad', 'hombre', NAV, 'Navidad 26'],
   ['mujer-20', 'Mujer', 'mujer'], ['mujer-21', 'Mujer', 'mujer'], ['mujer-24', 'Mujer', 'mujer'], ['mujer-23', 'Mujer', 'mujer'], ['mujer-22', 'Mujer', 'mujer'],
   ['familia-30', 'Familia', 'hombre'],
   ['nina-13', 'Niña', 'infantil'], ['nino-11', 'Niño', 'infantil'], ['nina-15', 'Niña', 'infantil'], ['nino-05', 'Niño', 'infantil'],
@@ -115,4 +146,4 @@ TEX.looks = [
   ['nina-07', 'Niña', 'infantil'], ['nina-02', 'Niña', 'infantil'], ['nina-08', 'Niña', 'infantil'],
   ['bebe-19', 'Bebé', 'bebe'], ['bebe-16', 'Bebé', 'bebe'], ['bebe-17', 'Bebé', 'bebe'], ['bebe-02', 'Bebé', 'bebe'], ['bebe-15', 'Bebé', 'bebe'],
   ['bebe-03', 'Bebé', 'bebe'], ['bebe-18', 'Bebé', 'bebe'], ['bebe-20', 'Bebé', 'bebe'], ['bebe-04', 'Bebé', 'bebe']
-].map(([id, group, cat]) => ({ id, group, cat, imgs: ['look-' + id + '-1', 'look-' + id + '-2'], num: id.split('-')[1] }));
+].map(([id, group, cat, products, season]) => ({ id, group, cat, products, season: season || 'Otoño-Invierno 26', imgs: ['look-' + id + '-1', 'look-' + id + '-2'], num: id.split('-')[1] }));
