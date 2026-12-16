@@ -128,16 +128,10 @@ TEX.campaigns = [
     gallery: ['look-mujer-20-1'],
     products: ['camisa-brillo', 'pantalon-brillo'],
     looks: ['mujer-20'],
-    /* Landing: la campaña se cuenta en bloques sobre fondo beige */
-    landing: [
-      { type: 'feature', img: 'brillo-retrato', product: 'camisa-brillo', label: '01 · La camisa', title: 'Brilla de día',
-        text: 'Punto con hilo metalizado y botones dorados. Con vaqueros por la mañana, con el pantalón a juego por la noche.' },
-      { type: 'wide', img: 'brillo-wide', caption: 'Un brillo discreto que atrapa la luz sin hacer ruido.' },
-      { type: 'feature', img: 'brillo-cuadrado', product: 'pantalon-brillo', label: '02 · El pantalón', title: 'Y también de noche', side: 'right',
-        text: 'Pernera ancha y cintura elástica: cómodo para la cena, para el brindis y para lo que venga después.' },
-      { type: 'look', look: 'mujer-20', label: 'El look completo', title: 'Con abrigo de pelo',
-        text: 'Fotografía de la colección: el conjunto brillante con abrigo de pelo sintético y bolso de cadena.' }
-    ] },
+    /* Moodboard: parte de concepto (IA) bajo la cabecera, antes de la compra */
+    mood: { label: 'Moodboard', title: 'Brillo dorado, azul noche',
+      text: 'Hilo metalizado, luz cálida y sombras largas. Una idea de fiesta tranquila, para celebrar sin hacer ruido.',
+      imgs: ['brillo-retrato', 'brillo-cuadrado', 'brillo-wide'] } },
   { id: 'navidad', name: 'Tienda de Navidad', kicker: 'Navidad 26 · Toda la familia', line: 'Jerséis, pijamas y todo lo que hace falta para celebrarla juntos.',
     banner: 'nav-banner-v2', bannerMobile: 'look-navidad-40-1',
     hero: ['look-navidad-40-1', 'look-navidad-55-1'],

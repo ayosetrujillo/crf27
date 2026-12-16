@@ -205,30 +205,17 @@
       </section>`).join('');
   }
 
-  /* Landing de campaña: bloques editoriales sobre fondo beige (c.landing) */
-  const landing = (c, prods) => `
-    <div class="landing">
-      <section class="landing__intro"><span class="label">${esc(c.kicker)}</span><p>${c.line}</p><span class="muted">${prods.length} artículos</span></section>
-      ${c.landing.map(b => {
-        if (b.type === 'wide') return `
-          <section class="lp-wide"><figure>${img(b.img, { sizes: '100vw' })}</figure>${b.caption ? `<p class="lp-caption">${esc(b.caption)}</p>` : ''}</section>`;
-        if (b.type === 'look') {
-          const l = TEX.looks.find(x => x.id === b.look); if (!l) return '';
-          return `
-          <section class="lp-look">
-            <div class="lp-look__head"><span class="label">${esc(b.label)}</span><h2 class="lp-title">${esc(b.title)}</h2><p>${esc(b.text)}</p><button class="link" data-look="${l.id}">Ver el look</button></div>
-            <div class="lp-look__ph">${l.imgs.map(s => `<button class="ph" data-look="${l.id}" aria-label="Ver el look ${l.num}">${img(s, { sizes: '(max-width: 640px) 50vw, 33vw' })}</button>`).join('')}</div>
-          </section>`;
-        }
-        const p = byId(b.product);
-        return `
-          <section class="lp-feature${b.side === 'right' ? ' lp-feature--right' : ''}">
-            <figure class="lp-feature__ph">${img(b.img, { sizes: '(max-width: 900px) 100vw, 58vw' })}</figure>
-            <div class="lp-feature__info"><span class="label">${esc(b.label)}</span><h2 class="lp-title">${esc(b.title)}</h2><p>${esc(b.text)}</p>
-              ${p ? `<div class="lp-feature__card">${card(p, '260px')}</div>` : ''}</div>
-          </section>`;
-      }).join('')}
-    </div>`;
+  /* Moodboard de campaña (c.mood): collage de concepto, separado de la compra */
+  const moodboard = (c) => {
+    const m = c.mood, [a, b, w] = m.imgs;
+    return `
+    <section class="mood">
+      <div class="mood__text"><span class="label">${esc(c.kicker)} · ${esc(m.label)}</span><h2>${esc(m.title)}</h2><p>${esc(m.text)}</p></div>
+      <figure class="mood__ph mood__ph--a">${img(a, { sizes: '(max-width: 900px) 62vw, 34vw' })}</figure>
+      <figure class="mood__ph mood__ph--b">${img(b, { sizes: '(max-width: 900px) 46vw, 24vw' })}</figure>
+      <figure class="mood__ph mood__ph--w">${img(w, { sizes: '(max-width: 900px) 100vw, 42vw' })}</figure>
+    </section>`;
+  };
 
   if (page === 'campaign') {
     const c = TEX.campaigns.find(x => x.id === params.get('c')) || TEX.campaigns[0];
@@ -251,7 +238,9 @@
         ${hero}
         <div class="overlay${c.textSide ? ' overlay--' + c.textSide : ''}"><span class="label" style="opacity:.9">${c.kicker}</span><h1 class="display">${c.name}</h1></div>
       </section>
-      ${c.landing ? landing(c, prods) : `
+      ${c.mood ? `${moodboard(c)}
+      <section class="shop"><div class="row-head"><h2 class="label">Comprar la campaña <span class="muted">· ${prods.length} artículos</span></h2>${looks.length === 1 ? `<button class="link" data-look="${looks[0].id}">Ver el look</button>` : ''}</div>
+      <div class="mosaic">${mosaic}</div></section>` : `
       <section class="block block--tight"><div class="statement"><p>${c.line}</p><span class="muted" style="font-size:13px">${prods.length} artículos</span></div></section>
       <div class="mosaic">${mosaic}</div>`}
       ${looks.length > 1 ? `<section style="padding-top:clamp(56px, 8vw, 120px)"><div class="row-head"><h2 class="label">Looks de ${c.name.replace(/^Tienda de /, '')}</h2><a class="link" href="looks.html">Ver todos</a></div>
