@@ -4,7 +4,7 @@
    un sitio estático, no una protección real. */
 (function () {
   var KEY = 'tex-gate';
-  var HASH = 'ec308e869904ae00897c973f690e79e40a651dd070b5873e6abf116538b25d9e';
+  var HASH = '0ed2fa0f134227205d20b4c5b653d84c4e1994c934315ab583a1d83b8c20814a';
   var root = document.documentElement;
 
   try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) {}
