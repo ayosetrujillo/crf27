@@ -25,6 +25,7 @@ const KIDS = ['2A', '4A', '6A', '8A', '10A', '12A', '14A'];
 const BABY = ['1-3M', '3-6M', '6-9M', '9-12M', '12-18M', '18-24M'];
 const ADULT = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
+/* top: true → etiqueta «Top ventas» (una por categoría) */
 TEX.products = [
   { id: 'jersey-navidad-jacquard', cat: 'hombre', type: 'Punto', ref: 'N26-3601', name: 'Jersey jacquard navideño', color: 'Marino', swatch: '#1f2a44', price: 19.99, sizes: ADULT, isNew: true,
     imgs: ['look-navidad-36-2', 'look-navidad-36-1'],
@@ -47,7 +48,7 @@ TEX.products = [
     imgs: ['p-3617703112182-1', 'p-3617703112182-2', 'p-3617703112182-3', 'p-3617703112182-4', 'p-3617703112182-5'],
     desc: 'Abrigo largo acolchado con pespunte en rombo, capucha fija y cierre de cremallera. Bolsillos laterales.',
     comp: 'Exterior 100% poliéster. Relleno 100% poliéster reciclado. Lavar a máquina a 30 °C.' },
-  { id: 'jersey-punto-gris', cat: 'mujer', type: 'Punto', ref: '3617703232330', name: 'Jersey de punto grueso', color: 'Gris jaspeado', swatch: '#8c8d92', price: 17.99, sizes: ADULT, isNew: true,
+  { id: 'jersey-punto-gris', top: true, cat: 'mujer', type: 'Punto', ref: '3617703232330', name: 'Jersey de punto grueso', color: 'Gris jaspeado', swatch: '#8c8d92', price: 17.99, sizes: ADULT, isNew: true,
     imgs: ['p-3617703232330-1', 'p-3617703232330-2', 'p-3617703232330-3', 'p-3617703232330-4', 'p-3617703232330-5'],
     desc: 'Jersey de cuello redondo en punto suave, con hombro caído y puños acanalados. Corte amplio.',
     comp: '45% acrílico, 35% poliéster, 20% lana. Lavar a mano.' },
@@ -60,12 +61,12 @@ TEX.products = [
     desc: 'Sujetador con aros, copa preformada y detalle de encaje. Tirantes regulables.',
     comp: '88% poliamida, 12% elastano. Lavar a mano.' },
 
-  { id: 'jersey-cuello-vuelto', cat: 'hombre', type: 'Punto', ref: '3617703159910', name: 'Jersey de cuello vuelto', color: 'Marrón vigoré', swatch: '#6a5246', price: 19.99, sizes: ['S', 'M', 'L', 'XL', 'XXL'], isNew: true,
+  { id: 'jersey-cuello-vuelto', top: true, cat: 'hombre', type: 'Punto', ref: '3617703159910', name: 'Jersey de cuello vuelto', color: 'Marrón vigoré', swatch: '#6a5246', price: 19.99, sizes: ['S', 'M', 'L', 'XL', 'XXL'], isNew: true,
     imgs: ['p-3617703159910-1', 'p-3617703159910-2', 'p-3617703159910-3', 'p-3617703159910-4', 'p-3617703159910-5'],
     desc: 'Jersey de cuello vuelto en punto fino jaspeado. Corte regular.',
     comp: '50% algodón, 50% acrílico. Lavar a máquina a 30 °C.' },
 
-  { id: 'jersey-chenilla', cat: 'infantil', type: 'Punto', group: 'Niña', ref: '3617703088999', name: 'Jersey de chenilla', color: 'Lavanda', swatch: '#b7b8d8', price: 12.99, sizes: KIDS, isNew: true,
+  { id: 'jersey-chenilla', top: true, cat: 'infantil', type: 'Punto', group: 'Niña', ref: '3617703088999', name: 'Jersey de chenilla', color: 'Lavanda', swatch: '#b7b8d8', price: 12.99, sizes: KIDS, isNew: true,
     imgs: ['p-3617703088999-1', 'p-3617703088999-2', 'p-3617703088999-3', 'p-3617703088999-4', 'p-3617703088999-5'],
     desc: 'Jersey de chenilla con tacto muy suave, cuello redondo y corte corto.',
     comp: '100% poliéster. Lavar a máquina a 30 °C.' },
@@ -98,7 +99,7 @@ TEX.products = [
     imgs: ['look-bebe-16-2', 'look-bebe-16-1'],
     desc: 'Chaqueta acolchada ligera con capucha y cierre de cremallera.',
     comp: 'Exterior 100% poliéster. Relleno 100% poliéster.' },
-  { id: 'set-tricot', cat: 'bebe', type: 'Conjuntos', ref: 'B26-1704', name: 'Conjunto de punto tricot', color: 'Crudo', swatch: '#efe8dc', price: 16.99, sizes: BABY.slice(0, 4), isNew: true,
+  { id: 'set-tricot', top: true, cat: 'bebe', type: 'Conjuntos', ref: 'B26-1704', name: 'Conjunto de punto tricot', color: 'Crudo', swatch: '#efe8dc', price: 16.99, sizes: BABY.slice(0, 4), isNew: true,
     imgs: ['look-bebe-17-1', 'look-bebe-17-2'],
     desc: 'Pelele y chaqueta de punto tricot con cuello bordado. Incluye patucos.',
     comp: '100% algodón.' },

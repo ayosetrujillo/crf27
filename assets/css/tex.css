@@ -1,5 +1,6 @@
 /* TEX · Concepto web 2027 */
 :root {
+  --mint: #0b9470;
   --ink: #121212;
   --mute: #6e6e6e;
   --line: #e4e4e4;
@@ -100,7 +101,8 @@ body.over .split--hero::before { content: ''; position: absolute; z-index: 1; in
 .card__ph img { position: absolute; inset: 0; transition: opacity .35s; }
 .card__ph img ~ img { opacity: 0; }
 @media (hover: hover) { .card:hover .card__ph img ~ img { opacity: 1; } }
-.card__tag { position: absolute; top: 10px; left: 10px; z-index: 1; background: var(--bg); padding: 3px 7px; font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.card__tags { position: absolute; top: 10px; left: 10px; right: 44px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; pointer-events: none; }
+.card__tag { background: var(--bg); padding: 3px 7px; font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 .card__add { position: absolute; right: 8px; bottom: 8px; z-index: 1; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .92); display: grid; place-items: center; opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s; }
 .card__add svg { width: 16px; height: 16px; stroke: var(--ink); stroke-width: 1.6; fill: none; }
 .card:hover .card__add, .card__add:focus-visible { opacity: 1; transform: none; }
@@ -316,3 +318,8 @@ body.over .split--hero .ai-tag { top: calc(var(--bar) + var(--head) + 16px); rig
 .tile-title { font-weight: 300; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.1; letter-spacing: -.005em; max-width: 16em; }
 .overlay--tile .link { margin-top: 4px; }
 @media (max-width: 640px) { .tile-title { font-size: 20px; } }
+
+/* ---------- Etiqueta Top ventas ---------- */
+.card__tag--sale { color: var(--sale); }
+.card__tag--top { color: var(--mint); }
+.pdp__info .top { color: var(--mint); }
