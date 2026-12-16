@@ -115,7 +115,7 @@ TEX.products = [
 
 TEX.campaigns = [
   { id: 'navidad', name: 'Tienda de Navidad', kicker: 'Navidad 26 · Toda la familia', line: 'Jerséis, pijamas y todo lo que hace falta para celebrarla juntos.',
-    banner: 'nav-banner-v2', bannerMobile: 'look-navidad-40-1', textSide: 'right',
+    banner: 'nav-banner-v2', bannerMobile: 'look-navidad-40-1',
     hero: ['look-navidad-40-1', 'look-navidad-55-1'],
     gallery: ['nav-duende', 'nav-mickey'],
     products: ['jersey-navidad-jacquard', 'jersey-galleta', 'jersey-galleta-infantil', 'pijama-hello-duende'],
