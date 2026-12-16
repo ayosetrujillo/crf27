@@ -1,0 +1,118 @@
+/* TEX · Concepto web 2027
+   Datos del showcase. Para añadir un producto, una campaña o un look,
+   basta con añadir una entrada aquí: las páginas se construyen solas. */
+
+window.TEX = {};
+
+TEX.logo = 'M715.19 728.42C713.90 730.65 710.96 732.12 709.13 732.12L660.90 732.14C658.83 732.14 655.93 730.70 655.05 729.33C654.17 727.96 653.54 723.91 654.45 722.35L711.69 624.78L727.73 596.37L698.58 535.40L676.56 489.43C670.50 476.79 662.26 466.36 653.98 454.94C653.13 453.77 653.00 450.46 653.71 449.27C654.43 448.08 657.16 446.94 658.91 447.01L716.80 449.11C726.42 465.22 734.38 481.06 742.03 497.98L760.99 539.90C774.68 518.03 787.80 497.83 802.71 477.77L832.56 441.94L891.89 448.03C893.38 449.01 894.99 450.45 895.37 451.65C895.75 452.84 894.83 455.96 893.94 456.91L879.40 472.44C864.61 488.23 851.20 503.94 838.67 521.75C821.47 546.20 806.07 571.03 790.91 596.75C814.56 634.40 843.72 666.88 887.15 678.79C892.05 679.32 895.66 682.92 895.46 687.99L894.10 724.01C893.90 729.49 889.45 732.97 883.90 732.29C831.59 726.02 791.73 691.37 760.82 649.37ZM578.26 532.36C583.17 524.19 570.29 507.98 559.94 505.97L542.28 502.54C529.86 501.17 518.58 505.09 509.33 513.44C491.91 530.44 483.98 555.76 480.84 579.81C514.38 577.25 561.32 560.55 578.26 532.36M621.23 654.41L642.17 688.88C643.78 691.53 643.35 696.96 640.73 698.53L618.07 712.18C591.00 727.13 560.47 734.65 529.50 733.50C516.48 733.02 504.13 730.87 492.34 725.58C448.02 705.70 425.19 656.86 424.06 608.94C423.42 581.70 427.62 555.09 436.48 529.51C453.00 481.79 491.09 443.48 544.10 447.60C580.88 450.46 610.02 463.54 626.98 497.19C635.59 514.28 637.32 532.80 629.79 551.03C622.63 568.37 610.56 582.82 595.08 594.27C562.82 618.13 524.19 631.55 483.44 634.80C490.23 657.76 506.54 678.51 531.13 678.77C552.34 679.20 573.60 674.77 591.83 663.84L610.66 652.54C613.61 650.77 618.83 650.46 621.23 654.41ZM332.99 732.08C327.82 732.07 324.52 727.79 323.97 722.85C320.61 692.38 318.85 662.85 318.14 631.88C316.58 563.65 318.75 496.53 322.96 427.54C293.47 429.45 264.56 430.12 235.04 430.04C229.89 430.03 225.77 427.49 225.61 422.01L225.63 382.95C225.63 378.33 229.33 375.04 234.11 375.11C314.55 376.27 400.78 367.13 479.87 351.80C483.83 351.03 487.63 354.31 488.29 357.76L495.69 396.27C496.31 400.46 494.06 404.69 489.48 405.61C452.73 412.97 416.03 418.37 378.19 422.51C373.91 490.13 371.61 557.09 372.82 624.89C373.41 657.86 375.26 689.45 378.96 721.92C379.66 728.00 374.60 732.16 369.08 732.15Z';
+
+TEX.categories = {
+  mujer:    { name: 'Mujer',    hero: ['look-mujer-24-1', 'look-mujer-21-1'], editorial: ['look-mujer-21-2', 'look-mujer-22-1', 'look-mujer-23-2'] },
+  hombre:   { name: 'Hombre',   hero: ['look-familia-30-2', 'p-3617703159910-4'], editorial: ['look-familia-30-2', 'p-3617703159910-3'] },
+  infantil: { name: 'Infantil', hero: ['look-nino-05-2', 'look-nina-13-2'], editorial: ['look-nino-05-2', 'look-nina-01-2', 'look-nina-07-2'] },
+  bebe:     { name: 'Bebé',     hero: ['look-bebe-19-1', 'look-bebe-16-1'], editorial: ['look-bebe-04-1', 'look-bebe-18-1', 'look-bebe-03-1'] }
+};
+
+const KIDS = ['2A', '4A', '6A', '8A', '10A', '12A', '14A'];
+const BABY = ['1-3M', '3-6M', '6-9M', '9-12M', '12-18M', '18-24M'];
+const ADULT = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+TEX.products = [
+  { id: 'abrigo-acolchado', cat: 'mujer', type: 'Abrigos', ref: '3617703112182', name: 'Abrigo acolchado largo con capucha', color: 'Kaki', swatch: '#4b5139', price: 34.99, oldPrice: 49.99, sizes: ADULT, soldOut: ['XS'], isNew: false,
+    imgs: ['p-3617703112182-1', 'p-3617703112182-2', 'p-3617703112182-3', 'p-3617703112182-4', 'p-3617703112182-5'],
+    desc: 'Abrigo largo acolchado con pespunte en rombo, capucha fija y cierre de cremallera. Bolsillos laterales.',
+    comp: 'Exterior 100% poliéster. Relleno 100% poliéster reciclado. Lavar a máquina a 30 °C.' },
+  { id: 'jersey-punto-gris', cat: 'mujer', type: 'Punto', ref: '3617703232330', name: 'Jersey de punto grueso', color: 'Gris jaspeado', swatch: '#8c8d92', price: 17.99, sizes: ADULT, isNew: true,
+    imgs: ['p-3617703232330-1', 'p-3617703232330-2', 'p-3617703232330-3', 'p-3617703232330-4', 'p-3617703232330-5'],
+    desc: 'Jersey de cuello redondo en punto suave, con hombro caído y puños acanalados. Corte amplio.',
+    comp: '45% acrílico, 35% poliéster, 20% lana. Lavar a mano.' },
+  { id: 'cinturon-serraje', cat: 'mujer', type: 'Complementos', ref: '3617703239148', name: 'Cinturón de serraje con hebilla', color: 'Camel', swatch: '#a87a52', price: 9.99, sizes: ['S/M', 'L/XL'], isNew: true,
+    imgs: ['p-3617703239148-2', 'p-3617703239148-1'],
+    desc: 'Cinturón de serraje con hebilla redonda metálica en acabado plateado.',
+    comp: 'Exterior 100% piel de serraje. No lavar.' },
+  { id: 'sujetador-encaje', cat: 'mujer', type: 'Lencería', ref: '3617703191637', name: 'Sujetador con aros y encaje', color: 'Azul marino', swatch: '#304b7a', price: 12.99, sizes: ['85B', '90B', '95B', '85C', '90C', '95C'], isNew: false,
+    imgs: ['p-3617703191637-1', 'p-3617703191637-5', 'p-3617703191637-2', 'p-3617703191637-3', 'p-3617703191637-4'],
+    desc: 'Sujetador con aros, copa preformada y detalle de encaje. Tirantes regulables.',
+    comp: '88% poliamida, 12% elastano. Lavar a mano.' },
+
+  { id: 'jersey-cuello-vuelto', cat: 'hombre', type: 'Punto', ref: '3617703159910', name: 'Jersey de cuello vuelto', color: 'Marrón vigoré', swatch: '#6a5246', price: 19.99, sizes: ['S', 'M', 'L', 'XL', 'XXL'], isNew: true,
+    imgs: ['p-3617703159910-1', 'p-3617703159910-2', 'p-3617703159910-3', 'p-3617703159910-4', 'p-3617703159910-5'],
+    desc: 'Jersey de cuello vuelto en punto fino jaspeado. Corte regular.',
+    comp: '50% algodón, 50% acrílico. Lavar a máquina a 30 °C.' },
+
+  { id: 'jersey-chenilla', cat: 'infantil', type: 'Punto', group: 'Niña', ref: '3617703088999', name: 'Jersey de chenilla', color: 'Lavanda', swatch: '#b7b8d8', price: 12.99, sizes: KIDS, isNew: true,
+    imgs: ['p-3617703088999-1', 'p-3617703088999-2', 'p-3617703088999-3', 'p-3617703088999-4', 'p-3617703088999-5'],
+    desc: 'Jersey de chenilla con tacto muy suave, cuello redondo y corte corto.',
+    comp: '100% poliéster. Lavar a máquina a 30 °C.' },
+  { id: 'blusa-volante', cat: 'infantil', type: 'Camisas', group: 'Niña', ref: '3617703339350', name: 'Blusa con cuello volante', color: 'Blanco roto', swatch: '#f1ede4', price: 11.99, sizes: KIDS, isNew: false,
+    imgs: ['p-3617703339350-1', 'p-3617703339350-2', 'p-3617703339350-3', 'p-3617703339350-4', 'p-3617703339350-5'],
+    desc: 'Blusa fluida con cuello volante, pliegues en el delantero y botones.',
+    comp: '100% viscosa. Lavar a máquina a 30 °C.' },
+  { id: 'pijama-snoopy', cat: 'infantil', type: 'Pijamas', group: 'Niña', ref: '3553561462390', name: 'Pijama largo Snoopy', color: 'Crudo', swatch: '#efece4', price: 14.99, oldPrice: 17.99, sizes: KIDS, isNew: false,
+    imgs: ['p-3553561462390-1', 'p-3553561462390-2', 'p-3553561462390-3', 'p-3553561462390-4', 'p-3553561462390-5'],
+    desc: 'Pijama de dos piezas: camiseta de manga larga estampada y pantalón de cuadros vichy.',
+    comp: '100% algodón. Lavar a máquina a 40 °C.' },
+  { id: 'guantes-esqui', cat: 'infantil', type: 'Complementos', group: 'Niña', ref: '3617703143131', name: 'Guantes de esquí impermeables', color: 'Lila', swatch: '#c9b5e6', price: 7.99, sizes: ['4-6A', '8-10A', '12-14A'], isNew: true,
+    imgs: ['p-3617703143131-1', 'p-3617703143131-2', 'p-3617703143131-3'],
+    desc: 'Guantes acolchados e impermeables, con puño ajustable y palma reforzada.',
+    comp: '100% poliéster. Lavar a mano.' },
+  { id: 'bufanda-cuadros', cat: 'infantil', type: 'Complementos', group: 'Niña', ref: '3617703090091', name: 'Bufanda de cuadros con flecos', color: 'Granate', swatch: '#8f2c3e', price: 6.99, sizes: ['Talla única'], isNew: false,
+    imgs: ['p-3617703090091-1', 'p-3617703090091-2', 'p-3617703090091-3'],
+    desc: 'Bufanda de cuadros con tacto peludo y flecos en los extremos.',
+    comp: '100% acrílico. Lavar a mano.' },
+
+  { id: 'set-vestido-flores', cat: 'bebe', type: 'Conjuntos', ref: 'B26-0201', name: 'Vestido de flores y chaqueta de punto', color: 'Crudo y mostaza', swatch: '#d9a441', price: 19.99, sizes: BABY, isNew: true,
+    imgs: ['look-bebe-02-1', 'look-bebe-02-2'],
+    desc: 'Conjunto de vestido estampado de flores y chaqueta de punto con botones.',
+    comp: 'Vestido 100% algodón. Chaqueta 100% acrílico.' },
+  { id: 'set-peto-cuadros', cat: 'bebe', type: 'Conjuntos', ref: 'B26-1502', name: 'Peto de pana y camisa de cuadros', color: 'Marrón', swatch: '#7a5a45', price: 17.99, sizes: BABY, isNew: false,
+    imgs: ['look-bebe-15-1', 'look-bebe-15-2'],
+    desc: 'Peto de pana con bolsillo delantero y camisa de cuadros de franela.',
+    comp: '100% algodón.' },
+  { id: 'chaqueta-acolchada-bebe', cat: 'bebe', type: 'Abrigos', ref: 'B26-1603', name: 'Chaqueta acolchada con capucha', color: 'Rosa', swatch: '#efc8d0', price: 19.99, sizes: BABY, isNew: true,
+    imgs: ['look-bebe-16-2', 'look-bebe-16-1'],
+    desc: 'Chaqueta acolchada ligera con capucha y cierre de cremallera.',
+    comp: 'Exterior 100% poliéster. Relleno 100% poliéster.' },
+  { id: 'set-tricot', cat: 'bebe', type: 'Conjuntos', ref: 'B26-1704', name: 'Conjunto de punto tricot', color: 'Crudo', swatch: '#efe8dc', price: 16.99, sizes: BABY.slice(0, 4), isNew: true,
+    imgs: ['look-bebe-17-1', 'look-bebe-17-2'],
+    desc: 'Pelele y chaqueta de punto tricot con cuello bordado. Incluye patucos.',
+    comp: '100% algodón.' },
+  { id: 'chaqueta-pelo-vichy', cat: 'bebe', type: 'Abrigos', ref: 'B26-1905', name: 'Chaqueta de pelo y vestido vichy', color: 'Rosa', swatch: '#e7a0b8', price: 21.99, sizes: BABY, isNew: false,
+    imgs: ['look-bebe-19-1', 'look-bebe-19-2'],
+    desc: 'Chaqueta de pelo con capucha y vestido de cuadros vichy.',
+    comp: 'Chaqueta 100% poliéster. Vestido 100% algodón.' },
+  { id: 'set-peto-jersey', cat: 'bebe', type: 'Conjuntos', ref: 'B26-2006', name: 'Peto de pana y jersey de rayas', color: 'Multicolor', swatch: '#9c3a32', price: 17.99, sizes: BABY, isNew: true,
+    imgs: ['look-bebe-20-1', 'look-bebe-20-2'],
+    desc: 'Peto de pana con tirantes y jersey de rayas en punto suave.',
+    comp: 'Peto 100% algodón. Jersey 70% algodón, 30% poliéster.' }
+];
+
+TEX.campaigns = [
+  { id: 'abrigo', name: 'Abrigo', kicker: 'Mujer · Otoño-Invierno 26', line: 'Capas que se quedan todo el invierno.',
+    hero: ['look-mujer-20-1', 'look-mujer-21-1'],
+    gallery: ['look-mujer-21-2', 'look-mujer-23-2', 'look-mujer-24-1', 'look-mujer-20-2'],
+    products: ['abrigo-acolchado', 'jersey-punto-gris', 'cinturon-serraje', 'sujetador-encaje'] },
+  { id: 'capas', name: 'Capas sobre capas', kicker: 'Infantil · Otoño-Invierno 26', line: 'Para el frío de verdad y el recreo.',
+    hero: ['look-nina-13-2', 'look-nino-11-2'],
+    gallery: ['look-nina-15-2', 'look-nino-07-1', 'look-nina-12-2', 'look-nino-08-2'],
+    products: ['guantes-esqui', 'bufanda-cuadros', 'jersey-chenilla', 'blusa-volante'] },
+  { id: 'cuadros', name: 'Cuadros en familia', kicker: 'Toda la familia', line: 'Una misma idea, en cada talla.',
+    hero: ['look-familia-30-1', 'look-familia-30-2'],
+    gallery: ['look-nino-07-2', 'look-bebe-15-1'],
+    products: ['jersey-cuello-vuelto', 'set-peto-cuadros', 'pijama-snoopy', 'bufanda-cuadros'] },
+  { id: 'primeros-frios', name: 'Primeros fríos', kicker: 'Bebé · Otoño-Invierno 26', line: 'Lo más suave, para los más pequeños.',
+    hero: ['look-bebe-19-1', 'look-bebe-17-1'],
+    gallery: ['look-bebe-03-1', 'look-bebe-18-1', 'look-bebe-04-1', 'look-bebe-02-2'],
+    products: ['set-vestido-flores', 'chaqueta-acolchada-bebe', 'set-tricot', 'chaqueta-pelo-vichy', 'set-peto-cuadros', 'set-peto-jersey'] }
+];
+
+/* Looks: [id, grupo, categoría para "completa el look"] */
+TEX.looks = [
+  ['mujer-20', 'Mujer', 'mujer'], ['mujer-21', 'Mujer', 'mujer'], ['mujer-24', 'Mujer', 'mujer'], ['mujer-23', 'Mujer', 'mujer'], ['mujer-22', 'Mujer', 'mujer'],
+  ['familia-30', 'Familia', 'hombre'],
+  ['nina-13', 'Niña', 'infantil'], ['nino-11', 'Niño', 'infantil'], ['nina-15', 'Niña', 'infantil'], ['nino-05', 'Niño', 'infantil'],
+  ['nina-12', 'Niña', 'infantil'], ['nino-07', 'Niño', 'infantil'], ['nina-01', 'Niña', 'infantil'], ['nino-08', 'Niño', 'infantil'],
+  ['nina-07', 'Niña', 'infantil'], ['nina-02', 'Niña', 'infantil'], ['nina-08', 'Niña', 'infantil'],
+  ['bebe-19', 'Bebé', 'bebe'], ['bebe-16', 'Bebé', 'bebe'], ['bebe-17', 'Bebé', 'bebe'], ['bebe-02', 'Bebé', 'bebe'], ['bebe-15', 'Bebé', 'bebe'],
+  ['bebe-03', 'Bebé', 'bebe'], ['bebe-18', 'Bebé', 'bebe'], ['bebe-20', 'Bebé', 'bebe'], ['bebe-04', 'Bebé', 'bebe']
+].map(([id, group, cat]) => ({ id, group, cat, imgs: ['look-' + id + '-1', 'look-' + id + '-2'], num: id.split('-')[1] }));
