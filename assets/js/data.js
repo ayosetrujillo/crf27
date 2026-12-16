@@ -16,7 +16,7 @@ TEX.wide = { 'nav-banner-v2': [1280, 2560], 'fiesta-banner': [1280, 2560], 'bril
    (group: filtro que se abre en Looks; vacío = todos) */
 TEX.categories = {
   mujer:    { name: 'Mujer',    looks: { group: 'Mujer', line: 'Outfits completos para inspirarte' },    hero: ['look-mujer-24-1', 'look-mujer-21-1'], editorial: ['look-mujer-21-2', 'look-mujer-22-1', 'look-mujer-23-2'] },
-  hombre:   { name: 'Hombre',   looks: { group: '', line: 'Combinaciones listas para llevar' },   hero: ['look-familia-30-2', 'p-3617703159910-4'], editorial: ['look-familia-30-2', 'p-3617703159910-3', 'p-3617703123270-2'] },
+  hombre:   { name: 'Hombre',   looks: { group: 'Hombre', line: 'Combinaciones listas para llevar' },   hero: ['look-familia-30-2', 'p-3617703159910-4'], editorial: ['look-familia-30-2', 'p-3617703159910-3', 'p-3617703123270-2'] },
   infantil: { name: 'Infantil', looks: { group: '', line: 'Ideas para el cole y el fin de semana' }, hero: ['look-nino-05-2', 'look-nina-13-2'], editorial: ['look-nino-05-2', 'look-nina-01-2', 'look-nina-07-2'] },
   bebe:     { name: 'Bebé',     looks: { group: 'Bebé', line: 'Conjuntos para los más pequeños' },     hero: ['look-bebe-19-1', 'look-bebe-16-1'], editorial: ['look-bebe-04-1', 'look-bebe-18-1', 'look-bebe-03-1'] }
 };
@@ -202,8 +202,16 @@ TEX.campaigns = [
 
 /* Looks: [id, grupo, categoría, prendas (opcional), temporada (opcional)] */
 const NAV = ['jersey-navidad-jacquard', 'jersey-galleta', 'jersey-galleta-infantil', 'pijama-hello-duende'];
+const REB = 'Rebajas OI 26';
 TEX.looks = [
   ['navidad-36', 'Navidad', 'hombre', NAV, 'Navidad 26'], ['navidad-40', 'Navidad', 'hombre', NAV, 'Navidad 26'], ['navidad-55', 'Navidad', 'hombre', NAV, 'Navidad 26'],
+  /* Rebajas OI 26: looks nuevos con prendas parecidas de la colección */
+  ['mujer-25', 'Mujer', 'mujer', ['abrigo-acolchado', 'jersey-punto-gris', 'cinturon-serraje'], REB],
+  ['hombre-01', 'Hombre', 'hombre', ['chaqueta-acolchada-marino', 'jersey-cuello-vuelto', 'sudadera-college'], REB],
+  ['mujer-26', 'Mujer', 'mujer', ['abrigo-acolchado', 'jersey-pico', 'vestido-vaquero'], REB],
+  ['hombre-02', 'Hombre', 'hombre', ['chaqueta-acolchada-negra', 'sudadera-capucha-negra', 'camiseta-tecnica'], REB],
+  ['mujer-27', 'Mujer', 'mujer', ['jersey-punto-gris', 'jersey-pico', 'camiseta-canale'], REB],
+  ['nina-17', 'Niña', 'infantil', null, REB],
   ['mujer-20', 'Mujer', 'mujer', ['camisa-brillo', 'pantalon-brillo'], 'Fiesta 26'], ['mujer-21', 'Mujer', 'mujer'], ['mujer-24', 'Mujer', 'mujer'], ['mujer-23', 'Mujer', 'mujer'], ['mujer-22', 'Mujer', 'mujer'],
   ['familia-30', 'Familia', 'hombre'],
   ['nina-13', 'Niña', 'infantil'], ['nino-11', 'Niño', 'infantil'], ['nina-15', 'Niña', 'infantil'], ['nino-05', 'Niño', 'infantil'],
