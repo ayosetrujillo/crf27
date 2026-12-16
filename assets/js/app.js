@@ -145,8 +145,8 @@
     const types = [...new Set(list.map(p => p.type))];
     document.title = `${c.name} · TEX`;
     main.innerHTML = `
-      <section class="split split--hero keep">
-        ${c.hero.map((s, i) => `<div class="ph" style="height:min(64svh,700px);aspect-ratio:auto">${img(s, { sizes: '50vw', eager: i === 0 })}</div>`).join('')}
+      <section class="split split--hero split--cat keep">
+        ${c.hero.map((s, i) => `<div class="ph">${img(s, { sizes: '50vw', eager: i === 0 })}</div>`).join('')}
         <div class="overlay"><h1 class="display">${c.name}</h1></div>
       </section>
       <div class="plp-head">
@@ -197,7 +197,7 @@
   }
 
   if (page === 'campaigns') {
-    main.innerHTML = `<div class="plp-head"><div class="crumbs"><a href="index.html">TEX</a><span>/</span><span>Campañas</span></div><h1>Campañas</h1></div>` +
+    main.innerHTML = `<div class="plp-head"><div class="crumbs"><a href="index.html">TEX</a><span>/</span><span>Campañas</span></div><h1 hidden>Campañas</h1></div>` +
       TEX.campaigns.map((c, i) => `
       <section class="split keep${c.banner ? ' split--wide' : ''}" style="margin-bottom:4px">
         ${(c.banner ? [c.banner] : c.hero).map(s => `<a class="ph" href="campana.html?c=${c.id}">${img(s, { sizes: c.banner ? '100vw' : '50vw', eager: i === 0 })}</a>`).join('')}

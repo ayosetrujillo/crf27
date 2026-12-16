@@ -76,6 +76,9 @@ body.over .split--hero::before { content: ''; position: absolute; z-index: 1; in
 .split img { transition: transform 1.2s cubic-bezier(.2, .6, .2, 1); }
 .split > a.ph:hover img { transform: scale(1.02); }
 .split--hero .ph { aspect-ratio: auto; height: 100svh; min-height: 560px; max-height: 1100px; }
+/* Categorías: hero bajo la cabecera blanca (como Looks y Campañas), sin cortar cabezas */
+.split--cat .ph { height: min(68svh, 720px); min-height: 0; }
+.split--cat img { object-position: center 12%; }
 .overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(24px, 4vw, 56px) var(--pad); color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; background: linear-gradient(to top, rgba(0, 0, 0, .32), rgba(0, 0, 0, 0)); pointer-events: none; }
 .overlay > * { pointer-events: auto; }
 .overlay--side { padding-top: 120px; }
@@ -130,7 +133,7 @@ body.over .split--hero::before { content: ''; position: absolute; z-index: 1; in
 .plp-head h1 small { font-size: 13px; color: var(--mute); margin-left: 10px; letter-spacing: 0; }
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
-.chip { white-space: nowrap; height: 34px; padding: 0 16px; border: 1px solid var(--line); border-radius: 17px; font-size: 13px; transition: border-color .2s, background .2s; }
+.chip { flex-shrink: 0; white-space: nowrap; height: 34px; padding: 0 16px; border: 1px solid var(--line); border-radius: 17px; font-size: 13px; transition: border-color .2s, background .2s; }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .view { display: flex; gap: 2px; }
@@ -281,6 +284,7 @@ body.over .split--hero::before { content: ''; position: absolute; z-index: 1; in
   .split.keep .tile-label { padding: 16px 8px; }
   .split.keep .tile-label .label { font-size: 12px; }
   .split--hero .ph { height: calc(100svh - var(--bar)); min-height: 520px; }
+  .split--cat .ph { height: 58svh; min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
