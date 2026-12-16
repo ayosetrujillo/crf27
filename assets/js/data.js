@@ -167,7 +167,7 @@ TEX.products = [
 
 TEX.campaigns = [
   { id: 'fiesta', name: 'Momentos que brillan', kicker: 'Mujer · Fiesta 26', line: 'Tejidos con brillo para las cenas, las fiestas y todo lo que merece celebrarse.',
-    banner: 'fiesta-banner', bannerMobile: 'look-mujer-20-2',
+    banner: 'fiesta-banner',
     hero: ['look-mujer-20-2', 'p-718115-1'],
     gallery: ['look-mujer-20-1'],
     products: ['camisa-brillo', 'pantalon-brillo'],

@@ -401,3 +401,19 @@ body.over .split--hero .ai-tag { top: calc(var(--bar) + var(--head) + 16px); rig
   .mood__ph--b { grid-column: 5 / 7; grid-row: 2; margin-top: 40%; }
   .mood__ph--w { grid-column: 1 / -1; grid-row: 4; }
 }
+
+/* ---------- Más campañas: solo foto, sin texto encima ---------- */
+.more-camps { grid-template-columns: repeat(var(--n), 1fr); }
+@media (max-width: 640px) { .more-camps { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Móvil: etiquetas más discretas sobre la foto ---------- */
+@media (max-width: 640px) {
+  .card__tags { top: 6px; left: 6px; gap: 3px; }
+  .card__tag { padding: 2px 4px; font-size: 8px; letter-spacing: .06em; }
+}
+
+/* ---------- Cabecera panorámica también en móvil (sin foto vertical) ---------- */
+@media (max-width: 640px) {
+  .split--pano .ph { height: auto; min-height: 0; max-height: none; aspect-ratio: 4 / 5; }
+  .split--pano.split--wide img { transform: none; object-position: 58% top; }
+}

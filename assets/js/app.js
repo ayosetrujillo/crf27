@@ -234,7 +234,7 @@
       ? `<div class="ph"><picture>${c.bannerMobile ? `<source media="(max-width: 640px)" srcset="${srcset(c.bannerMobile)}" sizes="100vw">` : ''}${img(c.banner, { sizes: '100vw', eager: true, alt: c.name, tag: c.bannerMobile && !isAI(c.bannerMobile) ? 'desk' : '' })}</picture></div>`
       : c.hero.map((s, i) => `<div class="ph">${img(s, { sizes: '(max-width: 640px) 100vw, 50vw', eager: i === 0 })}</div>`).join('');
     main.innerHTML = `
-      <section class="split split--hero${c.banner ? ' split--wide keep' : ''}">
+      <section class="split split--hero${c.banner ? ' split--wide keep' : ''}${c.banner && !c.bannerMobile ? ' split--pano' : ''}">
         ${hero}
         <div class="overlay${c.textSide ? ' overlay--' + c.textSide : ''}"><span class="label" style="opacity:.9">${c.kicker}</span><h1 class="display">${c.name}</h1></div>
       </section>
@@ -246,8 +246,8 @@
       ${looks.length > 1 ? `<section style="padding-top:clamp(56px, 8vw, 120px)"><div class="row-head"><h2 class="label">Looks de ${c.name.replace(/^Tienda de /, '')}</h2><a class="link" href="looks.html">Ver todos</a></div>
       <div class="rail rail--3">${looks.map(l => lookTile(l, '(max-width: 900px) 62vw, 33vw')).join('')}</div></section>` : ''}
       <section style="padding-top:clamp(56px, 8vw, 120px)"><div class="row-head"><h2 class="label">Más campañas</h2><a class="link" href="campanas.html">Ver todas</a></div>
-      <div class="split keep" style="grid-template-columns:repeat(${others.length},1fr)">
-        ${others.map(o => `<a class="ph" href="campana.html?c=${o.id}">${img(o.hero[0], { sizes: '33vw' })}<span class="tile-label"><span class="label">${o.name}</span><small>${o.kicker}</small></span></a>`).join('')}
+      <div class="split keep more-camps" style="--n:${others.length}">
+        ${others.map(o => `<a class="ph" href="campana.html?c=${o.id}" aria-label="${o.name}">${img(o.hero[0], { sizes: '(max-width: 640px) 50vw, 25vw' })}</a>`).join('')}
       </div></section>`;
   }
 
