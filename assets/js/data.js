@@ -231,6 +231,8 @@ TEX.guide = {
     { title: 'Nuevas ideas con IA', img: 'fiesta-banner', wide: true,
       text: 'Sobre esa base exploramos propuestas nuevas con inteligencia artificial: bodegones como el jersey de la Tienda de Navidad o modelos llevadas a otros escenarios, como en «Momentos que brillan».' },
     { title: 'Siempre identificadas', img: 'nav-banner-v2', wide: true, tag: true,
-      text: 'Cada imagen con elementos generados por IA lleva esta etiqueta. Lo real y lo nuevo conviven, y se distinguen a simple vista.' }
+      text: 'Cada imagen con elementos generados por IA lleva esta etiqueta. Lo real y lo nuevo conviven, y se distinguen a simple vista.' },
+    { title: 'Nueva temporada', img: 'look-mujer-25-1', tag: '2027', pos: 'center 2%',
+      text: 'Las fotos con la etiqueta 2027 ya son de la nueva temporada: looks recién producidos que muestran hacia dónde evoluciona la colección.' }
   ]
 };

@@ -278,9 +278,11 @@
     const draw = () => {
       const st = G.steps[step];
       $('.guide__ph', el).className = 'guide__ph' + (st.tag ? ' guide__ph--hl' : '');
-      $('.guide__ph', el).innerHTML = img(st.img, { sizes: '360px' });
+      const label = st.tag === true ? 'IA' : st.tag;
+      $('.guide__ph', el).innerHTML = (label && label !== 'IA' ? `<span class="card__tags"><span class="card__tag">${esc(label)}</span></span>` : '') + img(st.img, { sizes: '360px' });
+      if (st.pos) $('.guide__ph img', el).style.objectPosition = st.pos;
       $('.guide__count', el).textContent = `${step + 1} / ${n}`;
-      $('h3', el).innerHTML = esc(st.title) + (st.tag ? ' <span class="guide__chip">IA</span>' : '');
+      $('h3', el).innerHTML = esc(st.title) + (label ? ` <span class="guide__chip">${esc(label)}</span>` : '');
       $('.guide__text p', el).textContent = st.text;
       $$('.guide__dots i', el).forEach((d, i) => d.classList.toggle('on', i === step));
       $('.guide__prev', el).hidden = step === 0;

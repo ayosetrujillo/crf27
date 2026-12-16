@@ -357,7 +357,7 @@ body.over .split--hero .ai-tag { top: calc(var(--bar) + var(--head) + 16px); rig
 .guide.open .guide__body { display: block; }
 .guide__ph { position: relative; margin: 0; aspect-ratio: 2 / 1; background: var(--photo); overflow: hidden; }
 .guide__ph img { object-position: center 18%; }
-.guide__ph--hl .ai-tag { animation: guide-pulse 1.6s ease-in-out 3; }
+.guide__ph--hl .ai-tag, .guide__ph--hl .card__tag { animation: guide-pulse 1.6s ease-in-out 3; }
 @keyframes guide-pulse { 50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, .45); } }
 .guide__text { padding: 16px 16px 4px; }
 .guide__chip { display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 4px 6px; font-size: 10px; font-weight: 500; line-height: 1; letter-spacing: .08em; border: 1px solid var(--line); }
@@ -378,7 +378,7 @@ body.over .split--hero .ai-tag { top: calc(var(--bar) + var(--head) + 16px); rig
   .guide__text p { font-size: 12.5px; }
 }
 @media (max-height: 700px) { .guide__ph { aspect-ratio: 16 / 6; } }
-@media (prefers-reduced-motion: reduce) { .guide { transition: none; } .guide__ph--hl .ai-tag { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .guide { transition: none; } .guide__ph--hl .ai-tag, .guide__ph--hl .card__tag { animation: none; } }
 
 /* ---------- Moodboard de campaña (concepto) ---------- */
 .mood { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto auto; gap: clamp(16px, 2vw, 32px) 16px; padding: clamp(48px, 6vw, 96px) var(--pad) clamp(56px, 7vw, 104px); align-items: start; background: var(--beige); }
