@@ -117,7 +117,10 @@
     </article>`;
   const lookTile = (l, sizes = '(max-width: 900px) 50vw, 25vw') =>
     `<button class="look" data-look="${l.id}" aria-label="Look ${l.num}, ${l.group}">${pair(l.imgs[0], l.imgs[1], { sizes })}<span class="tile-label"><span class="label">Look ${l.num}</span><small>${l.group}</small></span></button>`;
-  const editTile = (slug, href) => `<a class="edit" href="${href || '#'}">${img(slug, { sizes: '(max-width: 900px) 100vw, 50vw' })}</a>`;
+  const editTile = (slug, href, caption = '') => `<a class="edit" href="${href || '#'}">${img(slug, { sizes: '(max-width: 900px) 100vw, 50vw' })}${caption}</a>`;
+  /* Pie de las fotos que llevan a Looks desde una categoría */
+  const looksHref = c => 'looks.html' + (c.looks && c.looks.group ? '?g=' + encodeURIComponent(c.looks.group) : '');
+  const looksCaption = c => `<span class="overlay overlay--tile"><span class="label">Looks ${c.name}</span><span class="tile-title">${c.looks ? c.looks.line : 'Outfits completos para inspirarte'}</span><span class="link">Ver looks</span></span>`;
 
   /* Rellenos declarativos en HTML: data-products="id,id" y data-looks="id,id" */
   $$('[data-products]').forEach(el => { el.innerHTML = el.dataset.products.split(',').map(id => byId(id.trim())).filter(Boolean).map(p => card(p)).join(''); });
@@ -157,13 +160,13 @@
       const withEdit = type === 'Todo' && items.length >= 4;
       items.forEach((p, i) => {
         // Una foto editorial (2x2) por cada bloque de 4 productos, alternando lado
-        if (withEdit && c.editorial[e] && i % 4 === (e % 2 ? 0 : 2) && items.length - (i - i % 4) >= 4) html += editTile(c.editorial[e++], 'looks.html');
+        if (withEdit && c.editorial[e] && i % 4 === (e % 2 ? 0 : 2) && items.length - (i - i % 4) >= 4) html += editTile(c.editorial[e++], looksHref(c), looksCaption(c));
         html += card(p, sizes);
       });
       grid.innerHTML = html;
       const after = $('#plp-after');
       after.innerHTML = type === 'Todo' && items.length < 4
-        ? `<div class="split keep" style="margin-top:32px">${c.editorial.slice(0, 2).map(s => `<a class="ph" href="looks.html">${img(s, { sizes: '50vw' })}</a>`).join('')}</div>` : '';
+        ? `<div class="split keep" style="margin-top:32px">${c.editorial.slice(0, 2).map(s => `<a class="ph" href="${looksHref(c)}">${img(s, { sizes: '50vw' })}${looksCaption(c)}</a>`).join('')}</div>` : '';
       $('.count').textContent = `${items.length} ${items.length === 1 ? 'artículo' : 'artículos'}`;
     };
     $$('.chip').forEach(b => b.onclick = () => { $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.type); });
@@ -180,9 +183,10 @@
     const draw = g => {
       grid.innerHTML = TEX.looks.filter(l => g === 'Todos' || l.group === g).map(l => lookTile(l)).join('');
     };
-    $('#look-filter').innerHTML = groups.map((g, i) => `<button class="chip" aria-pressed="${i === 0}" data-g="${g}">${g}</button>`).join('');
+    const start = groups.includes(params.get('g')) ? params.get('g') : 'Todos';
+    $('#look-filter').innerHTML = groups.map(g => `<button class="chip" aria-pressed="${g === start}" data-g="${g}">${g}</button>`).join('');
     $$('#look-filter .chip').forEach(b => b.onclick = () => { $$('#look-filter .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(b.dataset.g); });
-    draw('Todos');
+    draw(start);
   }
 
   if (page === 'campaigns') {
