@@ -1,6 +1,6 @@
 /* TEX · Concepto web 2027 */
 :root {
-  --mint: #0b9470;
+  --mint: #a9d1c5;
   --ink: #121212;
   --mute: #6e6e6e;
   --line: #e4e4e4;
@@ -321,5 +321,6 @@ body.over .split--hero .ai-tag { top: calc(var(--bar) + var(--head) + 16px); rig
 
 /* ---------- Etiqueta Top ventas ---------- */
 .card__tag--sale { color: var(--sale); }
-.card__tag--top { color: var(--mint); }
-.pdp__info .top { color: var(--mint); }
+/* Mint claro: como fondo, con texto oscuro, para que se lea */
+.card__tag--top { background: var(--mint); color: var(--ink); }
+.pdp__info .top { background: var(--mint); color: var(--ink); padding: 2px 6px; }
