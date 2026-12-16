@@ -295,6 +295,8 @@ body.over .split--hero::before { content: ''; position: absolute; z-index: 1; in
 }
 body.over .split--hero .ai-tag { top: calc(var(--bar) + var(--head) + 16px); right: 16px; }
 .line__ph .ai-tag, .toast .ai-tag { display: none; }
+/* Banner con foto móvil sin IA: la etiqueta solo en escritorio */
+@media (max-width: 640px) { .ai-tag--desk { display: none; } }
 
 /* ---------- Campaña con banner panorámico ---------- */
 .split--wide { grid-template-columns: 1fr; }

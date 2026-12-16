@@ -209,7 +209,7 @@
     const c = TEX.campaigns.find(x => x.id === params.get('c')) || TEX.campaigns[0];
     document.title = `${c.name} · TEX`;
     const prods = c.products.map(byId).filter(Boolean);
-    const others = TEX.campaigns.filter(x => x !== c);
+    const others = TEX.campaigns.filter(x => x !== c).slice(0, 4);
     let mosaic = ''; const g = [...c.gallery];
     prods.forEach((p, i) => {
       if (i % 2 === 0 && g.length) mosaic += `<div class="edit">${img(g.shift(), { sizes: '(max-width: 900px) 100vw, 50vw' })}</div>`;
@@ -219,7 +219,7 @@
     const looks = (c.looks || []).map(id => TEX.looks.find(l => l.id === id)).filter(Boolean);
     /* Con banner: una foto panorámica; en móvil, una vertical (bannerMobile) */
     const hero = c.banner
-      ? `<div class="ph"><picture>${c.bannerMobile ? `<source media="(max-width: 640px)" srcset="${srcset(c.bannerMobile)}" sizes="100vw">` : ''}${img(c.banner, { sizes: '100vw', eager: true, alt: c.name })}</picture></div>`
+      ? `<div class="ph"><picture>${c.bannerMobile ? `<source media="(max-width: 640px)" srcset="${srcset(c.bannerMobile)}" sizes="100vw">` : ''}${img(c.banner, { sizes: '100vw', eager: true, alt: c.name, tag: c.bannerMobile && !isAI(c.bannerMobile) ? 'desk' : '' })}</picture></div>`
       : c.hero.map((s, i) => `<div class="ph">${img(s, { sizes: '(max-width: 640px) 100vw, 50vw', eager: i === 0 })}</div>`).join('');
     main.innerHTML = `
       <section class="split split--hero${c.banner ? ' split--wide keep' : ''}">
@@ -228,7 +228,7 @@
       </section>
       <section class="block block--tight"><div class="statement"><p>${c.line}</p><span class="muted" style="font-size:13px">${prods.length} artículos</span></div></section>
       <div class="mosaic">${mosaic}</div>
-      ${looks.length ? `<section style="padding-top:clamp(56px, 8vw, 120px)"><div class="row-head"><h2 class="label">Looks de ${c.name.replace(/^Tienda de /, '')}</h2><a class="link" href="looks.html">Ver todos</a></div>
+      ${looks.length > 1 ? `<section style="padding-top:clamp(56px, 8vw, 120px)"><div class="row-head"><h2 class="label">Looks de ${c.name.replace(/^Tienda de /, '')}</h2><a class="link" href="looks.html">Ver todos</a></div>
       <div class="rail rail--3">${looks.map(l => lookTile(l, '(max-width: 900px) 62vw, 33vw')).join('')}</div></section>` : ''}
       <section style="padding-top:clamp(56px, 8vw, 120px)"><div class="row-head"><h2 class="label">Más campañas</h2><a class="link" href="campanas.html">Ver todas</a></div>
       <div class="split keep" style="grid-template-columns:repeat(${others.length},1fr)">
