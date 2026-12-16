@@ -323,3 +323,9 @@ body.over .split--hero .ai-tag { top: calc(var(--bar) + var(--head) + 16px); rig
 .card__tag--sale { color: var(--sale); }
 .card__tag--top { color: var(--mint); }
 .pdp__info .top { color: var(--mint); }
+
+/* Texto de campaña sobre una mitad del banner (textSide en data.js) */
+@media (min-width: 641px) {
+  .overlay--right { left: 50%; background: none; }
+  .overlay--left { right: 50%; background: none; }
+}

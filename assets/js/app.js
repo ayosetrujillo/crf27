@@ -201,7 +201,7 @@
       TEX.campaigns.map((c, i) => `
       <section class="split keep${c.banner ? ' split--wide' : ''}" style="margin-bottom:4px">
         ${(c.banner ? [c.banner] : c.hero).map(s => `<a class="ph" href="campana.html?c=${c.id}">${img(s, { sizes: c.banner ? '100vw' : '50vw', eager: i === 0 })}</a>`).join('')}
-        <div class="overlay"><span class="label" style="opacity:.9">${c.kicker}</span><h2 class="display">${c.name}</h2><a class="link" href="campana.html?c=${c.id}">Descubrir</a></div>
+        <div class="overlay${c.textSide ? ' overlay--' + c.textSide : ''}"><span class="label" style="opacity:.9">${c.kicker}</span><h2 class="display">${c.name}</h2><a class="link" href="campana.html?c=${c.id}">Descubrir</a></div>
       </section>`).join('');
   }
 
@@ -224,7 +224,7 @@
     main.innerHTML = `
       <section class="split split--hero${c.banner ? ' split--wide keep' : ''}">
         ${hero}
-        <div class="overlay"><span class="label" style="opacity:.9">${c.kicker}</span><h1 class="display">${c.name}</h1></div>
+        <div class="overlay${c.textSide ? ' overlay--' + c.textSide : ''}"><span class="label" style="opacity:.9">${c.kicker}</span><h1 class="display">${c.name}</h1></div>
       </section>
       <section class="block block--tight"><div class="statement"><p>${c.line}</p><span class="muted" style="font-size:13px">${prods.length} artículos</span></div></section>
       <div class="mosaic">${mosaic}</div>
