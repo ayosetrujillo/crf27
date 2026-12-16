@@ -164,3 +164,17 @@ TEX.looks = [
   ['bebe-19', 'Bebé', 'bebe'], ['bebe-16', 'Bebé', 'bebe'], ['bebe-17', 'Bebé', 'bebe'], ['bebe-02', 'Bebé', 'bebe'], ['bebe-15', 'Bebé', 'bebe'],
   ['bebe-03', 'Bebé', 'bebe'], ['bebe-18', 'Bebé', 'bebe'], ['bebe-20', 'Bebé', 'bebe'], ['bebe-04', 'Bebé', 'bebe']
 ].map(([id, group, cat, products, season]) => ({ id, group, cat, products, season: season || 'Otoño-Invierno 26', imgs: ['look-' + id + '-1', 'look-' + id + '-2'], num: id.split('-')[1] }));
+
+/* Guía del concepto (Campañas): capa explicativa que se activa y desactiva
+   con un interruptor. Cada paso: título, texto e imagen. */
+TEX.guide = {
+  eyebrow: 'Carrefour Unlimited · Concepto 2027',
+  steps: [
+    { title: 'Fotografía de temporada', img: 'look-mujer-21-1',
+      text: 'Las campañas parten de la fotografía real de la colección de este año: prendas, modelos y looks tal y como se producen hoy.' },
+    { title: 'Nuevas ideas con IA', img: 'fiesta-banner', wide: true,
+      text: 'Sobre esa base exploramos propuestas nuevas con inteligencia artificial: bodegones como el jersey de la Tienda de Navidad o modelos llevadas a otros escenarios, como en «Momentos que brillan».' },
+    { title: 'Siempre identificadas', img: 'nav-banner-v2', wide: true, tag: true,
+      text: 'Cada imagen con elementos generados por IA lleva esta etiqueta. Lo real y lo nuevo conviven, y se distinguen a simple vista.' }
+  ]
+};

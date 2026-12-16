@@ -236,6 +236,52 @@
       </div></section>`;
   }
 
+  /* ---------- Guía del concepto (Campañas) ----------
+     Tarjeta flotante con 3 pasos. El interruptor la pliega a una píldora;
+     la preferencia se recuerda en localStorage (tex-guide). */
+  if (TEX.guide && (page === 'campaigns' || page === 'campaign')) {
+    const G = TEX.guide, n = G.steps.length;
+    let step = 0, on = true;
+    try { on = localStorage.getItem('tex-guide') !== 'off'; } catch (e) {}
+    document.body.insertAdjacentHTML('beforeend', `
+      <aside class="guide" aria-label="Guía del concepto">
+        <div class="guide__bar">
+          <span class="guide__eyebrow"><span class="guide__full">${esc(G.eyebrow)}</span><span class="guide__short">Guía del concepto</span></span>
+          <button class="guide__switch" role="switch" aria-label="Mostrar guía del concepto"><span class="guide__knob"></span></button>
+        </div>
+        <div class="guide__body" id="guide-body">
+          <figure class="guide__ph"></figure>
+          <div class="guide__text"><span class="guide__count"></span><h3></h3><p></p></div>
+          <div class="guide__nav">
+            <span class="guide__dots">${G.steps.map(() => '<i></i>').join('')}</span>
+            <button class="guide__prev" type="button">Anterior</button>
+            <button class="guide__next" type="button"></button>
+          </div>
+        </div>
+      </aside>`);
+    const el = $('.guide'), sw = $('.guide__switch', el);
+    const draw = () => {
+      const st = G.steps[step];
+      $('.guide__ph', el).className = 'guide__ph' + (st.tag ? ' guide__ph--hl' : '');
+      $('.guide__ph', el).innerHTML = img(st.img, { sizes: '360px' });
+      $('.guide__count', el).textContent = `${step + 1} / ${n}`;
+      $('h3', el).innerHTML = esc(st.title) + (st.tag ? ' <span class="guide__chip">IA</span>' : '');
+      $('.guide__text p', el).textContent = st.text;
+      $$('.guide__dots i', el).forEach((d, i) => d.classList.toggle('on', i === step));
+      $('.guide__prev', el).hidden = step === 0;
+      $('.guide__next', el).textContent = step === n - 1 ? 'Entendido' : 'Siguiente';
+    };
+    const set = v => {
+      on = v; el.classList.toggle('open', on); sw.setAttribute('aria-checked', on);
+      try { localStorage.setItem('tex-guide', on ? 'on' : 'off'); } catch (e) {}
+    };
+    sw.onclick = () => { if (!on) step = 0, draw(); set(!on); };
+    $('.guide__prev', el).onclick = () => { step = Math.max(0, step - 1); draw(); };
+    $('.guide__next', el).onclick = () => { if (step < n - 1) { step++; draw(); } else set(false); };
+    draw(); set(on);
+    requestAnimationFrame(() => setTimeout(() => el.classList.add('in'), 500));
+  }
+
   /* ---------- Panel: producto y look ---------- */
   const panel = $('#panel'), cartEl = $('#cart'), scrim = $('.scrim');
   let pushed = false;
