@@ -183,7 +183,7 @@ TEX.campaigns = [
       text: 'Hilo metalizado, luz cálida y sombras largas. Una idea de fiesta tranquila, para celebrar sin hacer ruido.',
       imgs: ['brillo-retrato', 'brillo-cuadrado', 'brillo-wide'] } },
   /* Campaña de un solo look: del estudio a la calle (IA), y las prendas para comprarlo */
-  { id: 'brown-coffee', name: 'Brown Coffee', kicker: 'Mujer · Otoño-Invierno 26', line: 'Un abrigo marrón, un café para llevar y el resto del día por delante.',
+  { id: 'brown-coffee', hidden: true, name: 'Brown Coffee', kicker: 'Mujer · Otoño-Invierno 26', line: 'Un abrigo marrón, un café para llevar y el resto del día por delante.',
     banner: 'coffee-banner', bannerPos: '56% 6%',
     hero: ['coffee-retrato', 'p-3617703230664-1'],
     gallery: ['coffee-cafe', 'coffee-espalda', 'coffee-calle'],
@@ -214,6 +214,8 @@ TEX.campaigns = [
     gallery: ['look-bebe-03-1', 'look-bebe-18-1', 'look-bebe-04-1', 'look-bebe-02-2'],
     products: ['set-vestido-flores', 'chaqueta-acolchada-bebe', 'set-tricot', 'chaqueta-pelo-vichy', 'set-peto-cuadros', 'set-peto-jersey'] }
 ];
+/* hidden: true → fuera de Campañas y de «Más campañas»; solo se ve con su URL directa */
+TEX.campaigns = TEX.campaigns.filter(c => !c.hidden || new URLSearchParams(location.search).get('c') === c.id);
 
 /* Looks: [id, grupo, categoría, prendas (opcional), temporada (opcional)] */
 const NAV = ['jersey-navidad-jacquard', 'jersey-galleta', 'jersey-galleta-infantil', 'pijama-hello-duende'];
