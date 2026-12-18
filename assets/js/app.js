@@ -231,7 +231,7 @@
     const looks = (c.looks || []).map(id => TEX.looks.find(l => l.id === id)).filter(Boolean);
     /* Con banner: una foto panorámica; en móvil, una vertical (bannerMobile) */
     const hero = c.banner
-      ? `<div class="ph"><picture>${c.bannerMobile ? `<source media="(max-width: 640px)" srcset="${srcset(c.bannerMobile)}" sizes="100vw">` : ''}${img(c.banner, { sizes: '100vw', eager: true, alt: c.name, tag: c.bannerMobile && !isAI(c.bannerMobile) ? 'desk' : '' })}</picture></div>`
+      ? `<div class="ph"><picture>${c.bannerMobile ? `<source media="(max-width: 640px)" srcset="${srcset(c.bannerMobile)}" sizes="100vw">` : ''}${img(c.banner, { sizes: '100vw', eager: true, alt: c.name, tag: c.bannerMobile && !isAI(c.bannerMobile) ? 'desk' : '' })}</picture></div>`.replace('<img ', c.bannerPos ? `<img style="object-position:${c.bannerPos}" ` : '<img ')
       : c.hero.map((s, i) => `<div class="ph">${img(s, { sizes: '(max-width: 640px) 100vw, 50vw', eager: i === 0 })}</div>`).join('');
     main.innerHTML = `
       <section class="split split--hero${c.banner ? ' split--wide keep' : ''}${c.banner && !c.bannerMobile ? ' split--pano' : ''}">

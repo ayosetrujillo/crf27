@@ -7,10 +7,12 @@ window.TEX = {};
 TEX.logo = 'M715.19 728.42C713.90 730.65 710.96 732.12 709.13 732.12L660.90 732.14C658.83 732.14 655.93 730.70 655.05 729.33C654.17 727.96 653.54 723.91 654.45 722.35L711.69 624.78L727.73 596.37L698.58 535.40L676.56 489.43C670.50 476.79 662.26 466.36 653.98 454.94C653.13 453.77 653.00 450.46 653.71 449.27C654.43 448.08 657.16 446.94 658.91 447.01L716.80 449.11C726.42 465.22 734.38 481.06 742.03 497.98L760.99 539.90C774.68 518.03 787.80 497.83 802.71 477.77L832.56 441.94L891.89 448.03C893.38 449.01 894.99 450.45 895.37 451.65C895.75 452.84 894.83 455.96 893.94 456.91L879.40 472.44C864.61 488.23 851.20 503.94 838.67 521.75C821.47 546.20 806.07 571.03 790.91 596.75C814.56 634.40 843.72 666.88 887.15 678.79C892.05 679.32 895.66 682.92 895.46 687.99L894.10 724.01C893.90 729.49 889.45 732.97 883.90 732.29C831.59 726.02 791.73 691.37 760.82 649.37ZM578.26 532.36C583.17 524.19 570.29 507.98 559.94 505.97L542.28 502.54C529.86 501.17 518.58 505.09 509.33 513.44C491.91 530.44 483.98 555.76 480.84 579.81C514.38 577.25 561.32 560.55 578.26 532.36M621.23 654.41L642.17 688.88C643.78 691.53 643.35 696.96 640.73 698.53L618.07 712.18C591.00 727.13 560.47 734.65 529.50 733.50C516.48 733.02 504.13 730.87 492.34 725.58C448.02 705.70 425.19 656.86 424.06 608.94C423.42 581.70 427.62 555.09 436.48 529.51C453.00 481.79 491.09 443.48 544.10 447.60C580.88 450.46 610.02 463.54 626.98 497.19C635.59 514.28 637.32 532.80 629.79 551.03C622.63 568.37 610.56 582.82 595.08 594.27C562.82 618.13 524.19 631.55 483.44 634.80C490.23 657.76 506.54 678.51 531.13 678.77C552.34 679.20 573.60 674.77 591.83 663.84L610.66 652.54C613.61 650.77 618.83 650.46 621.23 654.41ZM332.99 732.08C327.82 732.07 324.52 727.79 323.97 722.85C320.61 692.38 318.85 662.85 318.14 631.88C316.58 563.65 318.75 496.53 322.96 427.54C293.47 429.45 264.56 430.12 235.04 430.04C229.89 430.03 225.77 427.49 225.61 422.01L225.63 382.95C225.63 378.33 229.33 375.04 234.11 375.11C314.55 376.27 400.78 367.13 479.87 351.80C483.83 351.03 487.63 354.31 488.29 357.76L495.69 396.27C496.31 400.46 494.06 404.69 489.48 405.61C452.73 412.97 416.03 418.37 378.19 422.51C373.91 490.13 371.61 557.09 372.82 624.89C373.41 657.86 375.26 689.45 378.96 721.92C379.66 728.00 374.60 732.16 369.08 732.15Z';
 
 /* Fotos con elementos generados por IA: llevan la etiqueta «IA» */
-TEX.ai = ['look-navidad-36-1', 'look-navidad-40-1', 'look-navidad-55-1', 'nav-banner-v2', 'fiesta-banner', 'brillo-retrato', 'brillo-cuadrado', 'brillo-wide'];
+TEX.ai = ['look-navidad-36-1', 'look-navidad-40-1', 'look-navidad-55-1', 'nav-banner-v2', 'fiesta-banner', 'brillo-retrato', 'brillo-cuadrado', 'brillo-wide',
+  'coffee-banner', 'coffee-wide', 'coffee-calle', 'coffee-retrato', 'coffee-cuadrado', 'coffee-espalda', 'coffee-cafe'];
 
 /* Imágenes panorámicas: anchos de -m y -l */
-TEX.wide = { 'nav-banner-v2': [1280, 2560], 'fiesta-banner': [1280, 2560], 'brillo-wide': [1280, 2560] };
+TEX.wide = { 'nav-banner-v2': [1280, 2560], 'fiesta-banner': [1280, 2560], 'brillo-wide': [1280, 2560],
+  'coffee-banner': [1280, 2560], 'coffee-wide': [1280, 2560], 'coffee-calle': [1280, 2560] };
 
 /* looks: acceso a Looks desde las fotos grandes de cada categoría
    (group: filtro que se abre en Looks; vacío = todos) */
@@ -60,6 +62,10 @@ TEX.products = [
     imgs: ['p-3617703232330-1', 'p-3617703232330-2', 'p-3617703232330-3', 'p-3617703232330-4', 'p-3617703232330-5'],
     desc: 'Jersey de cuello redondo en punto suave, con hombro caído y puños acanalados. Corte amplio.',
     comp: '45% acrílico, 35% poliéster, 20% lana. Lavar a mano.' },
+  { id: 'abrigo-pano-marron', cat: 'mujer', type: 'Abrigos', ref: '3617703230664', name: 'Abrigo largo de paño con cinturón', color: 'Marrón café', swatch: '#3b2722', price: 49.99, sizes: ADULT, isNew: true,
+    imgs: ['p-3617703230664-1', 'p-3617703230664-2', 'p-3617703230664-3', 'p-3617703230664-4', 'p-3617703230664-5'],
+    desc: 'Abrigo largo de paño con solapa, cinturón a juego y bolsillos laterales. Corte recto y amplio, para llevar abierto o cerrado.',
+    comp: '60% poliéster, 30% lana, 10% otras fibras. Limpieza en seco.' },
   { id: 'jersey-pico', cat: 'mujer', type: 'Punto', ref: '3617703050262', name: 'Jersey de cuello pico', color: 'Gris antracita', swatch: '#3b3d42', price: 15.99, sizes: ADULT, isNew: true,
     imgs: ['p-3617703050262-1', 'p-3617703050262-2', 'p-3617703050262-3', 'p-3617703050262-4', 'p-3617703050262-5'],
     desc: 'Jersey de punto fino con cuello de pico y puños acanalados. Un básico de corte regular.',
@@ -176,6 +182,15 @@ TEX.campaigns = [
     mood: { label: 'Moodboard', title: 'Brillo dorado, azul noche',
       text: 'Hilo metalizado, luz cálida y sombras largas. Una idea de fiesta tranquila, para celebrar sin hacer ruido.',
       imgs: ['brillo-retrato', 'brillo-cuadrado', 'brillo-wide'] } },
+  /* Campaña de un solo look: del estudio a la calle (IA), y las prendas para comprarlo */
+  { id: 'brown-coffee', name: 'Brown Coffee', kicker: 'Mujer · Otoño-Invierno 26', line: 'Un abrigo marrón, un café para llevar y el resto del día por delante.',
+    banner: 'coffee-banner', bannerPos: '56% 6%',
+    hero: ['coffee-retrato', 'p-3617703230664-1'],
+    gallery: ['coffee-cafe', 'coffee-espalda', 'coffee-calle'],
+    products: ['abrigo-pano-marron', 'jersey-punto-gris'],
+    mood: { label: 'Un look', title: 'Marrón café, mañana de invierno',
+      text: 'Abrigo largo de paño, jersey gris y vaqueros remangados. El look del estudio sale a la calle: un café para llevar, pan recién hecho y el día por delante.',
+      imgs: ['coffee-retrato', 'coffee-cuadrado', 'coffee-wide'] } },
   { id: 'navidad', name: 'Tienda de Navidad', kicker: 'Navidad 26 · Toda la familia', line: 'Jerséis, pijamas y todo lo que hace falta para celebrarla juntos.',
     banner: 'nav-banner-v2', bannerMobile: 'look-navidad-40-1',
     hero: ['look-navidad-40-1', 'look-navidad-55-1'],
