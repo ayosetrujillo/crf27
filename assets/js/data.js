@@ -328,7 +328,7 @@ TEX.looks = [
 /* Guía del concepto (Campañas): capa explicativa que se activa y desactiva
    con un interruptor. Cada paso: título, texto e imagen. */
 TEX.guide = {
-  eyebrow: 'Carrefour Unlimited · Concepto 2027',
+  eyebrow: 'TEX Unlimited Showcase 26/27',
   steps: [
     { title: 'Fotografía de temporada', img: 'look-mujer-21-1',
       text: 'Las campañas parten de la fotografía real de la colección de este año: prendas, modelos y looks tal y como se producen hoy.' },
