@@ -48,7 +48,7 @@
 
   document.body.insertAdjacentHTML('afterbegin', `
     <a class="sr" href="#main">Saltar al contenido</a>
-    <div class="topbar">${SHOW_PRICES ? `Envío gratis desde ${FREE_SHIP} €` : 'Devolución gratuita en 30 días'} · Recogida gratis en tu Carrefour</div>
+    <div class="topbar"><span class="topbar__extra">${SHOW_PRICES ? `Envío gratis desde ${FREE_SHIP} €` : 'Devolución gratuita en 30 días'} · </span>Recogida gratis en tu Carrefour</div>
     <header class="header"><div class="header__in">
       <nav class="nav" aria-label="Principal">
         ${navMain.map(([k, n]) => `<a href="categoria.html?c=${k}"${cur === k ? ' aria-current="page"' : ''}>${n}</a>`).join('')}
@@ -147,8 +147,9 @@
     const types = [...new Set(list.map(p => p.type))];
     document.title = `${c.name} · TEX`;
     main.innerHTML = `
-      <section class="split split--hero split--cat keep">
-        ${c.hero.map((s, i) => `<div class="ph">${img(s, { sizes: '50vw', eager: i === 0 })}</div>`).join('')}
+      <section class="split split--hero split--cat keep${c.banner ? ' split--wide split--pano' : ''}">
+        ${c.banner ? `<div class="ph">${img(c.banner, { sizes: '100vw', eager: true })}</div>`
+          : c.hero.map((s, i) => `<div class="ph">${img(s, { sizes: '50vw', eager: i === 0 })}</div>`).join('')}
         <div class="overlay"><h1 class="display">${c.name}</h1></div>
       </section>
       <div class="plp-head">
@@ -256,7 +257,7 @@
   /* ---------- Guía del concepto (Campañas) ----------
      Tarjeta flotante con 3 pasos. El interruptor la pliega a una píldora;
      la preferencia se recuerda en localStorage (tex-guide). */
-  if (TEX.guide && (page === 'campaigns' || page === 'campaign')) {
+  if (TEX.guide && (page === 'home' || page === 'campaigns' || page === 'campaign')) {
     const G = TEX.guide, n = G.steps.length;
     let step = 0, on = true;
     try { on = localStorage.getItem('tex-guide') !== 'off'; } catch (e) {}

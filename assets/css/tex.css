@@ -417,3 +417,6 @@ body.over .split--hero .ai-tag { top: calc(var(--bar) + var(--head) + 16px); rig
   .split--pano .ph { height: auto; min-height: 0; max-height: none; aspect-ratio: 4 / 5; }
   .split--pano.split--wide img { transform: none; object-position: 58% top; }
 }
+
+/* Barra superior en móvil: una sola línea */
+@media (max-width: 640px) { .topbar__extra { display: none; } }

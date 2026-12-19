@@ -90,7 +90,7 @@
       ev.preventDefault();
       sha256(input.value).then(function (h) {
         if (h === HASH) {
-          try { localStorage.setItem(KEY, HASH); } catch (e) {}
+          try { localStorage.setItem(KEY, HASH); localStorage.removeItem('tex-guide'); } catch (e) {}
           root.classList.remove('gated');
           gate.classList.add('out');
           setTimeout(function () { gate.remove(); style.remove(); }, 450);
