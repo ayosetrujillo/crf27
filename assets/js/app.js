@@ -201,11 +201,14 @@
 
   if (page === 'campaigns') {
     main.innerHTML = `<div class="plp-head"><div class="crumbs"><a href="index.html">TEX</a><span>/</span><span>Campañas</span></div><h1 hidden>Campañas</h1></div>` +
-      TEX.campaigns.map((c, i) => `
+      TEX.campaigns.flatMap(c => [c, ...(TEX.campaignLinks || []).filter(l => l.after === c.id)]).map((c, i) => {
+        const href = c.href || `campana.html?c=${c.id}`;
+        return `
       <section class="split keep${c.banner ? ' split--wide' : ''}" style="margin-bottom:4px">
-        ${(c.banner ? [c.banner] : c.hero).map(s => `<a class="ph" href="campana.html?c=${c.id}">${img(s, { sizes: c.banner ? '100vw' : '50vw', eager: i === 0 })}</a>`).join('')}
-        <div class="overlay${c.textSide ? ' overlay--' + c.textSide : ''}"><span class="label" style="opacity:.9">${c.kicker}</span><h2 class="display">${c.name}</h2><a class="link" href="campana.html?c=${c.id}">Descubrir</a></div>
-      </section>`).join('');
+        ${(c.banner ? [c.banner] : c.hero).map(s => `<a class="ph" href="${href}">${img(s, { sizes: c.banner ? '100vw' : '50vw', eager: i === 0 })}</a>`).join('')}
+        <div class="overlay${c.textSide ? ' overlay--' + c.textSide : ''}"><span class="label" style="opacity:.9">${c.kicker}</span><h2 class="display">${c.name}</h2><a class="link" href="${href}">${c.cta || 'Descubrir'}</a></div>
+      </section>`;
+      }).join('');
   }
 
   /* Moodboard de campaña (c.mood): collage de concepto, separado de la compra */

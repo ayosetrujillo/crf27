@@ -304,6 +304,11 @@ TEX.campaigns = [
 /* hidden: true → fuera de Campañas y de «Más campañas»; solo se ve con su URL directa */
 TEX.campaigns = TEX.campaigns.filter(c => !c.hidden || new URLSearchParams(location.search).get('c') === c.id);
 
+/* Bloques de la página Campañas que enlazan fuera (no son campaña con página propia); after = id de la campaña que va encima */
+TEX.campaignLinks = [
+  { after: 'cuadros', name: 'Conjuntos para los más pequeños', kicker: 'Bebé · Otoño-Invierno 26', banner: 'bebe-banner', href: 'looks.html?g=' + encodeURIComponent('Bebé'), cta: 'Ver looks' }
+];
+
 /* Looks: [id, grupo, categoría, prendas (opcional), temporada (opcional)] */
 const NAV = ['jersey-navidad-jacquard', 'jersey-galleta', 'jersey-galleta-infantil', 'pijama-hello-duende'];
 const REB = 'Rebajas OI 26';
