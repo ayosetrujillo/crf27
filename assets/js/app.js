@@ -7,6 +7,8 @@
   const byId = id => TEX.products.find(p => p.id === id);
   const params = new URLSearchParams(location.search);
   const FREE_SHIP = 40;
+  /* Showcase: sin precios en toda la web (la navegación de compra se mantiene) */
+  const SHOW_PRICES = false;
 
   /* Imágenes: -m (640 px) y -l (1225 px); las panorámicas, según TEX.wide */
   const src = (slug, size = 'm') => `assets/img/${slug}-${size}.jpg`;
@@ -46,7 +48,7 @@
 
   document.body.insertAdjacentHTML('afterbegin', `
     <a class="sr" href="#main">Saltar al contenido</a>
-    <div class="topbar">Envío gratis desde ${FREE_SHIP} € · Recogida gratis en tu Carrefour</div>
+    <div class="topbar">${SHOW_PRICES ? `Envío gratis desde ${FREE_SHIP} €` : 'Devolución gratuita en 30 días'} · Recogida gratis en tu Carrefour</div>
     <header class="header"><div class="header__in">
       <nav class="nav" aria-label="Principal">
         ${navMain.map(([k, n]) => `<a href="categoria.html?c=${k}"${cur === k ? ' aria-current="page"' : ''}>${n}</a>`).join('')}
@@ -105,16 +107,16 @@
   }
 
   /* ---------- Tarjeta de producto ---------- */
-  const priceHTML = p => `<span class="price${p.oldPrice ? ' sale' : ''}"><span>${eur(p.price)}</span>${p.oldPrice ? `<s>${eur(p.oldPrice)}</s>` : ''}</span>`;
+  const priceHTML = p => !SHOW_PRICES ? '' : `<span class="price${p.oldPrice ? ' sale' : ''}"><span>${eur(p.price)}</span>${p.oldPrice ? `<s>${eur(p.oldPrice)}</s>` : ''}</span>`;
   /* Etiqueta de la tarjeta, una sola: Top ventas manda sobre Nuevo y descuento */
   const tags = p => {
     const t = p.top ? '<span class="card__tag card__tag--top">Top ventas</span>'
       : p.isNew ? '<span class="card__tag">Nuevo</span>'
-      : p.oldPrice ? `<span class="card__tag card__tag--sale">-${Math.round(100 - p.price / p.oldPrice * 100)}%</span>` : '';
+      : p.oldPrice && SHOW_PRICES ? `<span class="card__tag card__tag--sale">-${Math.round(100 - p.price / p.oldPrice * 100)}%</span>` : '';
     return t ? `<span class="card__tags">${t}</span>` : '';
   };
   const card = (p, sizes = '(max-width: 900px) 50vw, 25vw') => `
-    <article class="card" data-product="${p.id}" tabindex="0" aria-label="${esc(p.name)}, ${eur(p.price)}">
+    <article class="card" data-product="${p.id}" tabindex="0" aria-label="${esc(p.name)}${SHOW_PRICES ? ', ' + eur(p.price) : ''}">
       <div class="card__ph">
         ${tags(p)}
         ${pair(p.imgs[0], p.imgs[1], { sizes, alt: p.name })}
@@ -320,7 +322,7 @@
           <div>
             <span class="label muted" style="font-size:11px">TEX${p.top ? ' · <span class="top">Top ventas</span>' : p.isNew ? ' · Nuevo' : ''}</span>
             <h2 class="pdp__name" style="margin:8px 0 12px">${esc(p.name)}</h2>
-            <div class="pdp__price">${priceHTML(p)}</div><p class="pdp__tax">IVA incluido</p>
+            ${SHOW_PRICES ? `<div class="pdp__price">${priceHTML(p)}</div><p class="pdp__tax">IVA incluido</p>` : ''}
           </div>
           <div class="pdp__color"><span class="dot" style="background:${p.swatch}"></span>Color: ${esc(p.color)}</div>
           <div>
@@ -329,7 +331,7 @@
           </div>
           <div class="pdp__cta"><button class="btn" data-add="${p.id}">${p.sizes.length === 1 ? 'Añadir a la cesta' : 'Selecciona una talla'}</button></div>
           <div class="service">
-            <div>${I.truck}Envío gratis en pedidos desde ${FREE_SHIP} €</div>
+            <div>${I.truck}${SHOW_PRICES ? `Envío gratis en pedidos desde ${FREE_SHIP} €` : 'Envío a domicilio'}</div>
             <div>${I.store}Recogida gratis en tu Carrefour en 48 h</div>
             <div>${I.ret}Devolución gratuita en 30 días</div>
           </div>
@@ -411,14 +413,14 @@
     const t = total(), left = Math.max(0, FREE_SHIP - t);
     foot.style.display = '';
     body.innerHTML = `<div class="cart">
-      <div class="ship"><span>${left ? `Te faltan <b>${eur(left)}</b> para el envío gratis` : 'Tu pedido tiene <b>envío gratis</b>'}</span><div class="ship__bar"><i style="width:${Math.min(100, t / FREE_SHIP * 100)}%"></i></div></div>
+      ${SHOW_PRICES ? `<div class="ship"><span>${left ? `Te faltan <b>${eur(left)}</b> para el envío gratis` : 'Tu pedido tiene <b>envío gratis</b>'}</span><div class="ship__bar"><i style="width:${Math.min(100, t / FREE_SHIP * 100)}%"></i></div></div>` : ''}
       ${cart.map((l, i) => { const p = byId(l.id); return `
         <div class="line"><div class="line__ph">${img(p.imgs[0], { sizes: '84px' })}</div>
           <div class="line__info"><span>${esc(p.name)}</span><span class="muted">${esc(p.color)} · ${l.size}</span>${priceHTML(p)}
             <div class="qty"><button aria-label="Quitar uno" data-q="${i}" data-d="-1">−</button><span>${l.qty}</span><button aria-label="Añadir uno" data-q="${i}" data-d="1">+</button></div>
             <button class="line__rm" data-rm="${i}">Eliminar</button></div></div>`; }).join('')}
     </div>`;
-    foot.innerHTML = `<div class="cart__total"><span>Total</span><span>${eur(t)}</span></div><span class="muted" style="font-size:12px;margin-top:-8px">IVA incluido. Gastos de envío calculados en el siguiente paso.</span><button class="btn" data-checkout>Tramitar pedido</button>`;
+    foot.innerHTML = `${SHOW_PRICES ? `<div class="cart__total"><span>Total</span><span>${eur(t)}</span></div><span class="muted" style="font-size:12px;margin-top:-8px">IVA incluido. Gastos de envío calculados en el siguiente paso.</span>` : ''}<button class="btn" data-checkout>Tramitar pedido</button>`;
   }
   function addToCart(p, size) {
     const l = cart.find(x => x.id === p.id && x.size === size);
@@ -428,7 +430,7 @@
   let tt;
   function toast(p, size) {
     const el = $('.toast');
-    el.innerHTML = `<div class="ph">${img(p.imgs[0], { sizes: '56px' })}</div><div><b>Añadido a la cesta</b>${esc(p.name)}<br><span class="muted">Talla ${size} · ${eur(p.price)}</span><br><button data-open-cart>Ver cesta (${count()})</button></div>`;
+    el.innerHTML = `<div class="ph">${img(p.imgs[0], { sizes: '56px' })}</div><div><b>Añadido a la cesta</b>${esc(p.name)}<br><span class="muted">Talla ${size}${SHOW_PRICES ? ' · ' + eur(p.price) : ''}</span><br><button data-open-cart>Ver cesta (${count()})</button></div>`;
     el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 3200);
   }
 
