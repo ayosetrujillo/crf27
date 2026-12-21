@@ -10,7 +10,7 @@ TEX.logo = 'M715.19 728.42C713.90 730.65 710.96 732.12 709.13 732.12L660.90 732.
 TEX.ai = ['look-navidad-36-1', 'look-navidad-40-1', 'look-navidad-55-1', 'nav-banner-v2', 'fiesta-banner', 'brillo-retrato', 'brillo-cuadrado', 'brillo-wide', 'coffee-calle', 'bebe-banner', 'bebe-peto', 'entreno-banner-v4'];
 
 /* Imágenes panorámicas: anchos de -m y -l */
-TEX.wide = { 'nav-banner-v2': [1280, 2560], 'fiesta-banner': [1280, 2560], 'brillo-wide': [1280, 2560], 'coffee-calle': [1280, 2560], 'bebe-banner': [1280, 2000],
+TEX.wide = { 'nav-banner-v2': [1280, 2560], 'fiesta-banner': [1280, 2560], 'brillo-wide': [1280, 2560], 'coffee-calle': [1280, 2560], 'bebe-banner': [1280, 2560],
   'cole-marino': [1280, 2560], 'cole-invernal': [1280, 2560], 'cole-rojo': [1280, 2560], 'cole-abrigos': [1280, 2560], 'cole-deportiva': [1280, 2560], 'cole-fresco': [1280, 2560],
   'entreno-banner-v4': [1280, 2560], 'cole-banner': [1280, 2000] };
 
