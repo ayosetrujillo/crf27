@@ -205,7 +205,7 @@
         const href = c.href || `campana.html?c=${c.id}`;
         return `
       <section class="split keep${c.banner ? ' split--wide' : ''}" style="margin-bottom:4px">
-        ${(c.banner ? [c.banner] : c.hero).map(s => `<a class="ph" href="${href}">${img(s, { sizes: c.banner ? '100vw' : '50vw', eager: i === 0 })}</a>`).join('')}
+        ${(c.banner ? [c.banner] : c.hero).map(s => `<a class="ph" href="${href}">${img(s, { sizes: c.banner ? '100vw' : '50vw', eager: i === 0 }).replace('<img ', c.bannerPos ? `<img style="object-position:${c.bannerPos}" ` : '<img ')}</a>`).join('')}
         <div class="overlay${c.textSide ? ' overlay--' + c.textSide : ''}"><span class="label" style="opacity:.9">${c.kicker}</span><h2 class="display">${c.name}</h2><a class="link" href="${href}">${c.cta || 'Descubrir'}</a></div>
       </section>`;
       }).join('');

@@ -12,7 +12,7 @@ TEX.ai = ['look-navidad-36-1', 'look-navidad-40-1', 'look-navidad-55-1', 'nav-ba
 /* Imágenes panorámicas: anchos de -m y -l */
 TEX.wide = { 'nav-banner-v2': [1280, 2560], 'fiesta-banner': [1280, 2560], 'brillo-wide': [1280, 2560], 'coffee-calle': [1280, 2560], 'bebe-banner': [1280, 2000],
   'cole-marino': [1280, 2560], 'cole-invernal': [1280, 2560], 'cole-rojo': [1280, 2560], 'cole-abrigos': [1280, 2560], 'cole-deportiva': [1280, 2560], 'cole-fresco': [1280, 2560],
-  'entreno-banner': [1280, 2000] };
+  'entreno-banner': [1280, 2000], 'cole-banner': [1280, 2000] };
 
 /* looks: acceso a Looks desde las fotos grandes de cada categoría
    (group: filtro que se abre en Looks; vacío = todos) */
@@ -467,7 +467,7 @@ TEX.campaigns = [
     products: ['guantes-esqui', 'bufanda-cuadros', 'jersey-chenilla', 'blusa-volante'] },
   /* Galería con fotos panorámicas: cada una acompaña a dos productos */
   { id: 'clases', name: 'Clases con clase', kicker: 'Uniformidad y Vuelta al cole', line: 'Uniformes hechos para aguantar el curso entero, del primer timbre al último recreo.',
-    banner: 'cole-marino',
+    banner: 'cole-banner', bannerPos: '50% 0%',
     hero: ['p-3616474176706-2', 'p-3615004961782-1'],
     gallery: ['cole-invernal', 'cole-rojo', 'cole-abrigos', 'cole-deportiva'],
     products: ['falda-uniforme', 'jersey-uniforme-verde', 'chaqueta-uniforme-roja', 'jersey-uniforme-rojo', 'bermuda-uniforme', 'sudadera-snoopy-rosa', 'jogger-uniforme', 'calcetines-uniforme'] },
