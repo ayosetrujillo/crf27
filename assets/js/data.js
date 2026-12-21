@@ -446,7 +446,13 @@ TEX.campaigns = [
     gallery: ['nav-duende', 'nav-mickey'],
     products: ['jersey-navidad-jacquard', 'jersey-galleta', 'jersey-galleta-infantil', 'pijama-hello-duende'],
     looks: ['navidad-36', 'navidad-40', 'navidad-55'] },
-  { id: 'abrigo', name: 'Abrigo', kicker: 'Mujer · Otoño-Invierno 26', line: 'Capas que se quedan todo el invierno.',
+  { id: 'entreno', name: 'Entreno a toda intensidad', kicker: 'Hombre · Deporte', line: 'Tejidos técnicos que respiran contigo, del calentamiento al último sprint.',
+    banner: 'entreno-banner',
+    hero: ['entreno-banner', 'p-3617703374207-2'],
+    gallery: [],
+    products: ['camiseta-running-coral', 'short-running-burdeos', 'camiseta-tecnica-topo', 'camiseta-tecnica-crudo', 'camiseta-running-gris'] },
+  /* Oculta: en Campañas la sustituye el acceso «Outfits completos» (campaignLinks) */
+  { id: 'abrigo', hidden: true, name: 'Abrigo', kicker: 'Mujer · Otoño-Invierno 26', line: 'Capas que se quedan todo el invierno.',
     hero: ['look-mujer-20-1', 'look-mujer-21-1'],
     gallery: ['look-mujer-21-2', 'look-mujer-23-2', 'look-mujer-24-1', 'look-mujer-20-2'],
     products: ['abrigo-acolchado', 'jersey-punto-gris', 'cinturon-serraje', 'sujetador-encaje'] },
@@ -456,18 +462,13 @@ TEX.campaigns = [
     hero: ['coffee-calle', 'p-3617703230664-1'],
     gallery: [],
     products: ['abrigo-pano-marron', 'jersey-punto-gris', 'falda-ante-camel', 'panuelo-punto-marron', 'gorro-canale-crudo'] },
-  { id: 'entreno', name: 'Entreno a toda intensidad', kicker: 'Hombre · Deporte', line: 'Tejidos técnicos que respiran contigo, del calentamiento al último sprint.',
-    banner: 'entreno-banner',
-    hero: ['entreno-banner', 'p-3617703374207-2'],
-    gallery: [],
-    products: ['camiseta-running-coral', 'short-running-burdeos', 'camiseta-tecnica-topo', 'camiseta-tecnica-crudo', 'camiseta-running-gris'] },
   { id: 'capas', name: 'Capas sobre capas', kicker: 'Infantil · Otoño-Invierno 26', line: 'Para el frío de verdad y el recreo.',
     hero: ['look-nina-13-2', 'look-nino-11-2'],
     gallery: ['look-nina-15-2', 'look-nino-07-1', 'look-nina-12-2', 'look-nino-08-2'],
     products: ['guantes-esqui', 'bufanda-cuadros', 'jersey-chenilla', 'blusa-volante'] },
   /* Galería con fotos panorámicas: cada una acompaña a dos productos */
   { id: 'clases', name: 'Clases con clase', kicker: 'Uniformidad y Vuelta al cole', line: 'Uniformes hechos para aguantar el curso entero, del primer timbre al último recreo.',
-    banner: 'cole-banner', bannerPos: '50% 0%',
+    banner: 'cole-marino', bannerPos: '50% 0%',
     hero: ['p-3616474176706-2', 'p-3615004961782-1'],
     gallery: ['cole-invernal', 'cole-rojo', 'cole-abrigos', 'cole-deportiva'],
     products: ['falda-uniforme', 'jersey-uniforme-verde', 'chaqueta-uniforme-roja', 'jersey-uniforme-rojo', 'bermuda-uniforme', 'sudadera-snoopy-rosa', 'jogger-uniforme', 'calcetines-uniforme'] },
@@ -485,6 +486,7 @@ TEX.campaigns = TEX.campaigns.filter(c => !c.hidden || new URLSearchParams(locat
 
 /* Bloques de la página Campañas que enlazan fuera (no son campaña con página propia); after = id de la campaña que va encima */
 TEX.campaignLinks = [
+  { after: 'entreno', name: 'Outfits completos', kicker: 'Inspiración Mujer', hero: ['look-mujer-20-1', 'look-mujer-21-1'], href: 'looks.html?g=Mujer', cta: 'Ver looks' },
   { after: 'cuadros', name: 'Conjuntos para los más pequeños', kicker: 'Bebé · Otoño-Invierno 26', banner: 'bebe-banner', href: 'looks.html?g=' + encodeURIComponent('Bebé'), cta: 'Ver looks' }
 ];
 
