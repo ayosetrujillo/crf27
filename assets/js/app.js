@@ -229,11 +229,13 @@
     const prods = c.products.map(byId).filter(Boolean);
     const others = TEX.campaigns.filter(x => x !== c).slice(0, 4);
     let mosaic = ''; const g = [...c.gallery];
+    /* Las fotos panorámicas (TEX.wide) van apaisadas, a la altura de las tarjetas */
+    const edit = s => `<div class="edit${TEX.wide[s] ? ' edit--wide' : ''}">${img(s, { sizes: '(max-width: 900px) 100vw, 50vw' })}</div>`;
     prods.forEach((p, i) => {
-      if (i % 2 === 0 && g.length) mosaic += `<div class="edit">${img(g.shift(), { sizes: '(max-width: 900px) 100vw, 50vw' })}</div>`;
+      if (i % 2 === 0 && g.length) mosaic += edit(g.shift());
       mosaic += card(p);
     });
-    g.forEach(s => mosaic += `<div class="edit">${img(s, { sizes: '(max-width: 900px) 100vw, 50vw' })}</div>`);
+    g.forEach(s => mosaic += edit(s));
     const looks = (c.looks || []).map(id => TEX.looks.find(l => l.id === id)).filter(Boolean);
     /* Con banner: una foto panorámica; en móvil, una vertical (bannerMobile) */
     const hero = c.banner

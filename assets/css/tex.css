@@ -154,6 +154,7 @@ body.over .split--hero::before { content: ''; position: absolute; z-index: 1; in
 /* Campaña: mosaico editorial */
 .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 4px; }
 .mosaic .edit { grid-column: span 2; position: relative; aspect-ratio: 7 / 10; background: var(--photo); overflow: hidden; }
+.mosaic .edit--wide { aspect-ratio: 7 / 5; align-self: start; }
 
 /* Panel lateral (producto, look, cesta) */
 .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(18, 18, 18, .35); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
